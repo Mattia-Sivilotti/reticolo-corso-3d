@@ -35,6 +35,8 @@ Nota sul app.js attuale: la tua versione minimale disegna i collegamenti tra per
       "highlightYellow": true
     }
   },
+  
+  
   "groups": [
     {
       "id": "grp_esempio",
@@ -51,6 +53,8 @@ Nota sul app.js attuale: la tua versione minimale disegna i collegamenti tra per
       "color": "#72efdd"
     }
   ],
+  
+  
   "people": [
     {
       "id": "p_1",
@@ -60,6 +64,8 @@ Nota sul app.js attuale: la tua versione minimale disegna i collegamenti tra per
       "notes": ""
     }
   ],
+  
+  
   "edges": [
     {
       "from": "p_1",
@@ -81,6 +87,8 @@ Segna come esempio un gruppo con "Sivi" e "Marti" e "Ele" e un collegamento con 
       "highlightYellow": true
     }
   },
+  
+  
   "groups": [
     {
       "id": "grp_sivi_marti_ele",
@@ -111,6 +119,8 @@ Segna come esempio un gruppo con "Sivi" e "Marti" e "Ele" e un collegamento con 
       "color": "#bae6fd"
     }
   ],
+  
+  
   "people": [
     {
       "id": "p_sivi",
@@ -148,6 +158,8 @@ Segna come esempio un gruppo con "Sivi" e "Marti" e "Ele" e un collegamento con 
       "notes": ""
     }
   ],
+  
+  
   "edges": [
     {
       "from": "p_sivi",
