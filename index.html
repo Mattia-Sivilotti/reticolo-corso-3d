@@ -1,1 +1,42 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reticolo Corso 3D</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Import map per caricare Three.js via CDN senza installare nulla -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="scene-container"></div>
 
+  <!-- Controlli in alto a sinistra -->
+  <div class="hud-top">
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="Cerca persona o gruppo..." autocomplete="off" />
+      <div id="search-results" class="search-results hidden"></div>
+    </div>
+    <div class="filters">
+      <label><input type="checkbox" id="toggle-ex" /> Mostra ex</label>
+      <label><input type="checkbox" id="toggle-yellow" checked /> Evidenzia gialli</label>
+      <button id="btn-reset" title="Ripristina vista">Reset vista</button>
+    </div>
+  </div>
+
+  <!-- Pannello a scomparsa (drawer) a destra -->
+  <aside id="drawer" class="drawer hidden">
+    <button id="drawer-close" class="drawer-close" aria-label="Chiudi">×</button>
+    <div id="drawer-content"></div>
+  </aside>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
