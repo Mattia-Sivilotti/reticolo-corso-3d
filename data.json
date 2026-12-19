@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "title": "Reticolo Corso",
+    "defaults": {
+      "showEx": false,
+      "highlightYellow": true
+    }
+  },
+  "groups": [
+    {
+      "id": "grp_esempio",
+      "name": "Nome Gruppo",
+      "parentId": null,
+      "isRed": false,
+      "color": "#4ea8de"
+    },
+    {
+      "id": "sub_esempio",
+      "name": "Sottogruppo",
+      "parentId": "grp_esempio",
+      "isRed": false,
+      "color": "#72efdd"
+    }
+  ],
+  "people": [
+    {
+      "id": "p_1",
+      "name": "Nome Cognome",
+      "groupIds": ["grp_esempio", "sub_esempio"],
+      "isYellow": false,
+      "notes": ""
+    }
+  ],
+  "edges": [
+    {
+      "from": "p_1",
+      "to": "p_2",
+      "type": "smile",
+      "isEx": false
+    }
+  ]
+}
