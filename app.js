@@ -271,42 +271,58 @@ function buildGraph() {
     edgeLines.push({ line, edge });
   });
 
-  // Cricca completa per re_del_caprino (nascosta all'avvio)
-  const caprinoMembers = data.people
-    .filter(p => (p.groupIds || []).includes('re_del_caprino'))
-    .map(p => p.id);
-
+  // Cricca automatica per i gruppi con fullClique: true in data.json
   const existingPairs = new Set(
     data.edges.map(e => [e.from, e.to].sort().join('::'))
   );
+  const generatedPairs = new Set();
 
-  for (let i = 0; i < caprinoMembers.length; i++) {
-    for (let j = i + 1; j < caprinoMembers.length; j++) {
-      const aId = caprinoMembers[i];
-      const bId = caprinoMembers[j];
-      const key = [aId, bId].sort().join('::');
-      if (existingPairs.has(key)) continue;
+  data.groups.forEach(group => {
+    if (!group.fullClique) return;
 
-      existingPairs.add(key);
-      const a = nodeMeshes.get(aId);
-      const b = nodeMeshes.get(bId);
-      if (!a || !b) continue;
+    const members = data.people
+      .filter(p => (p.groupIds || []).includes(group.id))
+      .map(p => p.id);
 
-      const geo = new THREE.BufferGeometry().setFromPoints([a.position, b.position]);
-      const mat = new THREE.LineBasicMaterial({
-        color: 0x38bdf8,
-        transparent: true,
-        opacity: 0.45
-      });
-      const line = new THREE.Line(geo, mat);
-      line.visible = false;
-      scene.add(line);
-      edgeLines.push({
-        line,
-        edge: { from: aId, to: bId, type: 'clique', isEx: false, cliqueOnly: true }
-      });
+    const cliqueOnly = Boolean(group.cliqueOnly);
+
+    for (let i = 0; i < members.length; i++) {
+      for (let j = i + 1; j < members.length; j++) {
+        const aId = members[i];
+        const bId = members[j];
+        const key = [aId, bId].sort().join('::');
+
+        if (existingPairs.has(key) || generatedPairs.has(key)) continue;
+        generatedPairs.add(key);
+
+        const a = nodeMeshes.get(aId);
+        const b = nodeMeshes.get(bId);
+        if (!a || !b) continue;
+
+        const geo = new THREE.BufferGeometry().setFromPoints([a.position, b.position]);
+        const mat = new THREE.LineBasicMaterial({
+          color: new THREE.Color(group.color || '#38bdf8'),
+          transparent: true,
+          opacity: cliqueOnly ? 0.45 : 0.35
+        });
+        const line = new THREE.Line(geo, mat);
+        line.visible = !cliqueOnly;
+        scene.add(line);
+
+        edgeLines.push({
+          line,
+          edge: {
+            from: aId,
+            to: bId,
+            type: 'clique',
+            isEx: false,
+            cliqueOnly,
+            groupId: group.id
+          }
+        });
+      }
     }
-  }
+  });
 
   // Macro-fasci tra gruppi (livello macro, indipendente da groupIds condivisi)
   computeGroupCentroids();
