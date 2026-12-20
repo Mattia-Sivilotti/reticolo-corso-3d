@@ -67,7 +67,7 @@ const toggleMacro = document.createElement('input');
 toggleMacro.type = 'checkbox';
 toggleMacro.id = 'toggle-macro';
 toggleMacro.checked = true;
-macroLabel.append(toggleMacro, ' Macro-fasci');
+macroLabel.append(toggleMacro, ' Collegamenti gruppi');
 if (filtersBar && btnReset) {
   filtersBar.insertBefore(macroLabel, btnReset);
 }
