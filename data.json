@@ -8,7 +8,7 @@
   },
 
 
-  
+
   "groups": [
     {
       "id": "re_del_caprino",
@@ -57,7 +57,7 @@
   ],
 
 
-  
+
   "people": [
     {
       "id": "p_sivi",
@@ -151,15 +151,44 @@
       "notes": ""
     }
   ],
-  
-  
-  
+
+
+
   "edges": [
-    
+    {
+      "from": "p_sivi",
+      "to": "p_marti",
+      "type": "link",
+      "isEx": false
+    },
+    {
+      "from": "p_sivi",
+      "to": "p_ele",
+      "type": "link",
+      "isEx": false
+    },
+    {
+      "from": "p_marti",
+      "to": "p_ele",
+      "type": "link",
+      "isEx": false
+    },
+    {
+      "from": "p_lippi",
+      "to": "p_giuse",
+      "type": "link",
+      "isEx": false
+    },
+    {
+      "from": "p_ele",
+      "to": "p_giuse",
+      "type": "link",
+      "isEx": false
+    }
   ],
 
 
-  
+
   "groupEdges": [
     {
       "fromGroup": "re_del_caprino",
