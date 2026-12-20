@@ -7,6 +7,7 @@
     }
   },
 
+
   
   "groups": [
     {
@@ -87,6 +88,7 @@
   ],
 
 
+  
   "edges": [
     {
       "from": "p_sivi",
@@ -125,3 +127,14 @@
   ]
 }
 
+
+
+"groupEdges": [
+  {
+    "fromGroup": "re_del_caprino",
+    "toGroup": "condominchia",
+    "type": "link",
+    "isEx": false,
+    "notes": "Relazione diretta tra macro-gruppi"
+  }
+]
