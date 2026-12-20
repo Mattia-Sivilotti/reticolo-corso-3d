@@ -125,7 +125,7 @@
     {
       "id": "p_fabio_ghana",
       "name": "Fabio (\"Ghana\")",
-      "groupIds": ["re_del_caprino", "gruppo_fabio_lippi"],
+      "groupIds": ["re_del_caprino", "fabio_lippi"],
       "isYellow": true,
       "notes": ""
     },
@@ -167,6 +167,6 @@
       "type": "link",
       "isEx": false,
       "notes": "Relazione diretta tra macro-gruppi"
-    },
+    }
   ]
 }
