@@ -17,7 +17,6 @@
       "isRed": true,
       "color": "#38bdf8"
     },
-    
     {
       "id": "condominchia",
       "name": "Gruppo condominchia",
@@ -25,7 +24,6 @@
       "isRed": true,
       "color": "#f97316"
     },
-    
     {
       "id": "Ele_Giuse",
       "name": "Gruppo Ele-Giuse",
@@ -33,18 +31,17 @@
       "isRed": false,
       "color": "#7dd3fc"
     },
-    
     {
       "id": "sub_Bea_Ele_Marti",
-      "name": "Bea_Ele-Marti",
+      "name": "Bea-Ele-Marti",
       "parentId": "re_del_caprino",
       "isRed": false,
       "color": "#bae6fd"
     }
   ],
+
+
   
-
-
   "people": [
     {
       "id": "p_sivi",
@@ -53,7 +50,6 @@
       "isYellow": true,
       "notes": ""
     },
-    
     {
       "id": "p_marti",
       "name": "Marti",
@@ -61,7 +57,6 @@
       "isYellow": true,
       "notes": ""
     },
-    
     {
       "id": "p_ele",
       "name": "Ele",
@@ -69,7 +64,6 @@
       "isYellow": true,
       "notes": ""
     },
-    
     {
       "id": "p_lippi",
       "name": "Lippi",
@@ -77,7 +71,6 @@
       "isYellow": true,
       "notes": ""
     },
-    
     {
       "id": "p_giuse",
       "name": "Giuse",
@@ -96,28 +89,24 @@
       "type": "link",
       "isEx": false
     },
-    
     {
       "from": "p_sivi",
       "to": "p_ele",
       "type": "link",
       "isEx": false
     },
-    
     {
       "from": "p_marti",
       "to": "p_ele",
       "type": "link",
       "isEx": false
     },
-    
     {
       "from": "p_lippi",
       "to": "p_giuse",
       "type": "link",
       "isEx": false
     },
-    
     {
       "from": "p_ele",
       "to": "p_giuse",
@@ -127,14 +116,14 @@
   ],
 
 
-
-"groupEdges": [
-  {
-    "fromGroup": "re_del_caprino",
-    "toGroup": "condominchia",
-    "type": "link",
-    "isEx": false,
-    "notes": "Relazione diretta tra macro-gruppi"
-  }
-]
+  
+  "groupEdges": [
+    {
+      "fromGroup": "re_del_caprino",
+      "toGroup": "condominchia",
+      "type": "link",
+      "isEx": false,
+      "notes": "Relazione diretta tra macro-gruppi"
+    }
+  ]
 }
