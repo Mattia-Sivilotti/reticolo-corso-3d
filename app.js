@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js';
 
 const container = document.getElementById('scene-container');
 const scene = new THREE.Scene();
@@ -17,9 +18,12 @@ controls.enableDamping = true;
 
 // Luci base
 scene.add(new THREE.AmbientLight(0xffffff, 0.75));
-const dirLight = new THREE.DirectionalLight(0xffffff, 0.9);
+const dirLight = new THREE.DirectionalLight(0xffffff, 1.0);
 dirLight.position.set(15, 20, 25);
 scene.add(dirLight);
+const rimLight = new THREE.DirectionalLight(0x93c5fd, 0.45);
+rimLight.position.set(-18, -12, -15);
+scene.add(rimLight);
 
 // Sfera wireframe di riferimento ("reticolo cristallino")
 const shellGeo = new THREE.IcosahedronGeometry(9.2, 2);
@@ -40,6 +44,10 @@ const groupCentroids = new Map();   // groupId -> Vector3
 const edgeLines = [];               // { line, edge }
 const groupEdgeMeshes = [];         // { mesh, edge }
 
+const ORBITAL_RES = 30;
+const ORBITAL_BOUNDS = 12.5;
+let groupOrbitalMesh = null;
+
 const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
 
@@ -52,7 +60,7 @@ const drawer = document.getElementById('drawer');
 const drawerContent = document.getElementById('drawer-content');
 const drawerClose = document.getElementById('drawer-close');
 
-// Aggiunge il toggle "Macro-fasci" nella barra filtri senza richiedere modifiche a index.html
+// Aggiunge il toggle "Macro-fasci" nella barra filtri
 const filtersBar = document.querySelector('.filters');
 const macroLabel = document.createElement('label');
 const toggleMacro = document.createElement('input');
@@ -60,7 +68,9 @@ toggleMacro.type = 'checkbox';
 toggleMacro.id = 'toggle-macro';
 toggleMacro.checked = true;
 macroLabel.append(toggleMacro, ' Macro-fasci');
-filtersBar.insertBefore(macroLabel, btnReset);
+if (filtersBar && btnReset) {
+  filtersBar.insertBefore(macroLabel, btnReset);
+}
 
 // Caricamento dati
 fetch('./data.json')
@@ -113,6 +123,86 @@ function computeGroupCentroids() {
     sum.divideScalar(members.length);
     groupCentroids.set(g.id, sum);
   });
+}
+
+function clearGroupOrbital() {
+  if (!groupOrbitalMesh) return;
+  scene.remove(groupOrbitalMesh);
+  groupOrbitalMesh.geometry?.dispose();
+  if (Array.isArray(groupOrbitalMesh.material)) {
+    groupOrbitalMesh.material.forEach(m => m.dispose());
+  } else {
+    groupOrbitalMesh.material?.dispose();
+  }
+  groupOrbitalMesh = null;
+}
+
+function buildGroupOrbital(group, memberIds) {
+  clearGroupOrbital();
+
+  const positions = [];
+  memberIds.forEach(id => {
+    const mesh = nodeMeshes.get(id);
+    if (mesh) positions.push(mesh.position);
+  });
+  if (!positions.length) return;
+
+  const colorHex = group.color || (group.isRed ? '#f97316' : '#38bdf8');
+  const material = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color(colorHex),
+    transparent: true,
+    opacity: 0.34,
+    roughness: 0.14,
+    metalness: 0.05,
+    clearcoat: 0.85,
+    clearcoatRoughness: 0.12,
+    depthWrite: false,
+    side: THREE.FrontSide
+  });
+
+  const mc = new MarchingCubes(ORBITAL_RES, material, false, false, 40000);
+  mc.scale.set(ORBITAL_BOUNDS, ORBITAL_BOUNDS, ORBITAL_BOUNDS);
+  mc.isolation = 0.42;
+  mc.reset();
+
+  const field = mc.field;
+  const res = ORBITAL_RES;
+  const sigma = positions.length === 1 ? 0.14 : 0.11;
+  const invTwoSigma2 = 1 / (2 * sigma * sigma);
+
+  const normPts = positions.map(p => new THREE.Vector3(
+    p.x / (2 * ORBITAL_BOUNDS) + 0.5,
+    p.y / (2 * ORBITAL_BOUNDS) + 0.5,
+    p.z / (2 * ORBITAL_BOUNDS) + 0.5
+  ));
+
+  const pad = Math.ceil(sigma * 3 * res);
+  for (const pt of normPts) {
+    const cx = Math.round(pt.x * res);
+    const cy = Math.round(pt.y * res);
+    const cz = Math.round(pt.z * res);
+
+    const x0 = Math.max(1, cx - pad), x1 = Math.min(res - 2, cx + pad);
+    const y0 = Math.max(1, cy - pad), y1 = Math.min(res - 2, cy + pad);
+    const z0 = Math.max(1, cz - pad), z1 = Math.min(res - 2, cz + pad);
+
+    for (let z = z0; z <= z1; z++) {
+      const dz = z / res - pt.z;
+      for (let y = y0; y <= y1; y++) {
+        const dy = y / res - pt.y;
+        for (let x = x0; x <= x1; x++) {
+          const dx = x / res - pt.x;
+          const d2 = dx * dx + dy * dy + dz * dz;
+          const idx = x + y * res + z * res * res;
+          field[idx] += Math.exp(-d2 * invTwoSigma2);
+        }
+      }
+    }
+  }
+
+  mc.update();
+  scene.add(mc);
+  groupOrbitalMesh = mc;
 }
 
 function buildGraph() {
@@ -204,7 +294,8 @@ function buildGraph() {
     const cylMat = new THREE.MeshBasicMaterial({
       color: colorHex,
       transparent: true,
-      opacity: edge.isEx ? 0.35 : 0.72
+      opacity: edge.isEx ? 0.35 : 0.72,
+      side: THREE.DoubleSide
     });
 
     const mesh = new THREE.Mesh(cylGeo, cylMat);
@@ -242,6 +333,7 @@ function applyFilters() {
 }
 
 function resetHighlight() {
+  clearGroupOrbital();
   nodeMeshes.forEach(m => {
     m.material.transparent = false;
     m.material.opacity = 1;
@@ -258,6 +350,8 @@ function resetHighlight() {
 function selectPerson(personId) {
   const p = personById.get(personId);
   if (!p) return;
+
+  clearGroupOrbital();
 
   const connected = new Set([personId]);
   const links = data.edges.filter(e => e.from === personId || e.to === personId);
@@ -299,7 +393,7 @@ function selectPerson(personId) {
     .join('');
 
   drawerContent.innerHTML = `
-    <h2>${p.name} ${p.isYellow ? '<span class="badge yellow">Giallo</span>' : ''}</h2>
+    <h2>${p.name}${p.isYellow ? '<span class="badge yellow">Giallo</span>' : ''}</h2>
     ${p.notes ? `<p style="font-size:0.86rem;color:#cbd5e1;margin-bottom:8px;">${p.notes}</p>` : ''}
     <h3>Gruppi</h3>
     <div>${groupsHtml || '<span class="search-tag">Nessun gruppo</span>'}</div>
@@ -316,6 +410,8 @@ function selectGroup(groupId) {
 
   const members = data.people.filter(p => (p.groupIds || []).includes(groupId));
   const memberIds = new Set(members.map(m => m.id));
+
+  buildGroupOrbital(g, memberIds);
 
   nodeMeshes.forEach((m, id) => {
     const active = memberIds.has(id);
@@ -347,11 +443,11 @@ function selectGroup(groupId) {
     .join('');
 
   const membersHtml = members
-    .map(m => `<div class="list-item" data-person-id="${m.id}">${m.name} ${m.isYellow ? '★' : ''}</div>`)
+    .map(m => `<div class="list-item" data-person-id="${m.id}">${m.name}${m.isYellow ? '★' : ''}</div>`)
     .join('');
 
   drawerContent.innerHTML = `
-    <h2>${g.name} ${g.isRed ? '<span class="badge red">Rosso</span>' : ''}</h2>
+    <h2>${g.name}${g.isRed ? '<span class="badge red">Rosso</span>' : ''}</h2>
     <h3>Relazioni macro (${macroLinks.length})</h3>
     <div>${macroHtml || '<span class="search-tag">Nessuna relazione macro</span>'}</div>
     <h3>Membri (${members.length})</h3>
@@ -393,54 +489,4 @@ searchInput.addEventListener('input', () => {
   }
 
   searchResults.innerHTML = matches
-    .map(m => `<div class="search-item" data-type="${m.type}" data-id="${m.id}"><span>${m.label}</span><span class="search-tag">${m.type === 'person' ? 'Persona' : 'Gruppo'}</span></div>`)
-    .join('');
-  searchResults.classList.remove('hidden');
-
-  searchResults.querySelectorAll('.search-item').forEach(item => {
-    item.addEventListener('click', () => {
-      searchResults.classList.add('hidden');
-      searchInput.value = '';
-      if (item.dataset.type === 'person') selectPerson(item.dataset.id);
-      else selectGroup(item.dataset.id);
-    });
-  });
-});
-
-// Clic diretto sui nodi 3D
-renderer.domElement.addEventListener('click', event => {
-  pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
-  pointer.y = -(event.clientY / window.innerHeight) * 2 + 1;
-  raycaster.setFromCamera(pointer, camera);
-  const hits = raycaster.intersectObjects([...nodeMeshes.values()]);
-  if (hits.length > 0) {
-    selectPerson(hits[0].object.userData.personId);
-  }
-});
-
-toggleEx.addEventListener('change', applyFilters);
-toggleYellow.addEventListener('change', applyFilters);
-toggleMacro.addEventListener('change', applyFilters);
-btnReset.addEventListener('click', () => {
-  drawer.classList.add('hidden');
-  resetHighlight();
-});
-drawerClose.addEventListener('click', () => {
-  drawer.classList.add('hidden');
-  resetHighlight();
-});
-
-window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
-});
-
-// Loop di animazione
-function animate() {
-  requestAnimationFrame(animate);
-  controls.update();
-  nodeRings.forEach(ring => ring.lookAt(camera.position));
-  renderer.render(scene, camera);
-}
-animate();
+    .map(m => `<div class="search-item" data
