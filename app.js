@@ -60,14 +60,14 @@ const drawer = document.getElementById('drawer');
 const drawerContent = document.getElementById('drawer-content');
 const drawerClose = document.getElementById('drawer-close');
 
-// Aggiunge il toggle "Macro-fasci" nella barra filtri
+// Aggiunge il toggle "collegamenti gruppi/conoscenze" nella barra filtri
 const filtersBar = document.querySelector('.filters');
 const macroLabel = document.createElement('label');
 const toggleMacro = document.createElement('input');
 toggleMacro.type = 'checkbox';
 toggleMacro.id = 'toggle-macro';
 toggleMacro.checked = true;
-macroLabel.append(toggleMacro, ' Collegamenti gruppi');
+macroLabel.append(toggleMacro, ' collegamenti gruppi/conoscenze');
 if (filtersBar && btnReset) {
   filtersBar.insertBefore(macroLabel, btnReset);
 }
@@ -152,52 +152,55 @@ function buildGroupOrbital(group, memberIds) {
     color: new THREE.Color(colorHex),
     transparent: true,
     opacity: 0.34,
-    roughness: 0.14,
+    roughness: 0.16,
     metalness: 0.05,
-    clearcoat: 0.85,
-    clearcoatRoughness: 0.12,
+    clearcoat: 0.8,
+    clearcoatRoughness: 0.14,
     depthWrite: false,
     side: THREE.FrontSide
   });
 
-  const mc = new MarchingCubes(ORBITAL_RES, material, false, false, 40000);
+  const mc = new MarchingCubes(ORBITAL_RES, material, false, false, 60000);
   mc.scale.set(ORBITAL_BOUNDS, ORBITAL_BOUNDS, ORBITAL_BOUNDS);
-  mc.isolation = 0.42;
+  mc.isolation = 0.35;
   mc.reset();
 
-  const field = mc.field;
   const res = ORBITAL_RES;
-  const sigma = positions.length === 1 ? 0.14 : 0.11;
+  const sigma = positions.length === 1 ? 0.22 : 0.19;
   const invTwoSigma2 = 1 / (2 * sigma * sigma);
+  const pad = Math.ceil(sigma * 2.5 * res);
 
   const normPts = positions.map(p => new THREE.Vector3(
-    p.x / (2 * ORBITAL_BOUNDS) + 0.5,
-    p.y / (2 * ORBITAL_BOUNDS) + 0.5,
-    p.z / (2 * ORBITAL_BOUNDS) + 0.5
+    THREE.MathUtils.clamp(p.x / (2 * ORBITAL_BOUNDS) + 0.5, 0.1, 0.9),
+    THREE.MathUtils.clamp(p.y / (2 * ORBITAL_BOUNDS) + 0.5, 0.1, 0.9),
+    THREE.MathUtils.clamp(p.z / (2 * ORBITAL_BOUNDS) + 0.5, 0.1, 0.9)
   ));
 
-  const pad = Math.ceil(sigma * 3 * res);
-  for (const pt of normPts) {
-    const cx = Math.round(pt.x * res);
-    const cy = Math.round(pt.y * res);
-    const cz = Math.round(pt.z * res);
+  if (mc.field instanceof Float32Array) {
+    const field = mc.field;
+    for (const pt of normPts) {
+      const cx = Math.round(pt.x * res);
+      const cy = Math.round(pt.y * res);
+      const cz = Math.round(pt.z * res);
 
-    const x0 = Math.max(1, cx - pad), x1 = Math.min(res - 2, cx + pad);
-    const y0 = Math.max(1, cy - pad), y1 = Math.min(res - 2, cy + pad);
-    const z0 = Math.max(1, cz - pad), z1 = Math.min(res - 2, cz + pad);
+      const x0 = Math.max(1, cx - pad), x1 = Math.min(res - 2, cx + pad);
+      const y0 = Math.max(1, cy - pad), y1 = Math.min(res - 2, cy + pad);
+      const z0 = Math.max(1, cz - pad), z1 = Math.min(res - 2, cz + pad);
 
-    for (let z = z0; z <= z1; z++) {
-      const dz = z / res - pt.z;
-      for (let y = y0; y <= y1; y++) {
-        const dy = y / res - pt.y;
-        for (let x = x0; x <= x1; x++) {
-          const dx = x / res - pt.x;
-          const d2 = dx * dx + dy * dy + dz * dz;
-          const idx = x + y * res + z * res * res;
-          field[idx] += Math.exp(-d2 * invTwoSigma2);
+      for (let z = z0; z <= z1; z++) {
+        const dz = z / res - pt.z;
+        for (let y = y0; y <= y1; y++) {
+          const dy = y / res - pt.y;
+          for (let x = x0; x <= x1; x++) {
+            const dx = x / res - pt.x;
+            const d2 = dx * dx + dy * dy + dz * dz;
+            field[x + y * res + z * res * res] += Math.exp(-d2 * invTwoSigma2);
+          }
         }
       }
     }
+  } else if (typeof mc.addBall === 'function') {
+    normPts.forEach(pt => mc.addBall(pt.x, pt.y, pt.z, 0.14, 12));
   }
 
   mc.update();
@@ -268,6 +271,43 @@ function buildGraph() {
     edgeLines.push({ line, edge });
   });
 
+  // Cricca completa per re_del_caprino (nascosta all'avvio)
+  const caprinoMembers = data.people
+    .filter(p => (p.groupIds || []).includes('re_del_caprino'))
+    .map(p => p.id);
+
+  const existingPairs = new Set(
+    data.edges.map(e => [e.from, e.to].sort().join('::'))
+  );
+
+  for (let i = 0; i < caprinoMembers.length; i++) {
+    for (let j = i + 1; j < caprinoMembers.length; j++) {
+      const aId = caprinoMembers[i];
+      const bId = caprinoMembers[j];
+      const key = [aId, bId].sort().join('::');
+      if (existingPairs.has(key)) continue;
+
+      existingPairs.add(key);
+      const a = nodeMeshes.get(aId);
+      const b = nodeMeshes.get(bId);
+      if (!a || !b) continue;
+
+      const geo = new THREE.BufferGeometry().setFromPoints([a.position, b.position]);
+      const mat = new THREE.LineBasicMaterial({
+        color: 0x38bdf8,
+        transparent: true,
+        opacity: 0.45
+      });
+      const line = new THREE.Line(geo, mat);
+      line.visible = false;
+      scene.add(line);
+      edgeLines.push({
+        line,
+        edge: { from: aId, to: bId, type: 'clique', isEx: false, cliqueOnly: true }
+      });
+    }
+  }
+
   // Macro-fasci tra gruppi (livello macro, indipendente da groupIds condivisi)
   computeGroupCentroids();
   const seenPairs = new Set();
@@ -312,6 +352,7 @@ function applyFilters() {
   const showMacro = toggleMacro.checked;
 
   edgeLines.forEach(({ line, edge }) => {
+    if (edge.cliqueOnly) return;
     line.visible = edge.isEx ? showEx : true;
   });
 
@@ -338,7 +379,11 @@ function resetHighlight() {
     m.material.transparent = false;
     m.material.opacity = 1;
   });
-  edgeLines.forEach(({ line }) => {
+  edgeLines.forEach(({ line, edge }) => {
+    if (edge.cliqueOnly) {
+      line.visible = false;
+      return;
+    }
     line.material.opacity = line.material.isLineDashedMaterial ? 0.55 : 0.75;
   });
   groupEdgeMeshes.forEach(({ mesh, edge }) => {
@@ -367,6 +412,10 @@ function selectPerson(personId) {
   });
 
   edgeLines.forEach(({ line, edge }) => {
+    if (edge.cliqueOnly) {
+      line.visible = false;
+      return;
+    }
     const isMine = edge.from === personId || edge.to === personId;
     line.material.opacity = isMine ? 1 : 0.08;
   });
@@ -421,6 +470,11 @@ function selectGroup(groupId) {
 
   edgeLines.forEach(({ line, edge }) => {
     const inside = memberIds.has(edge.from) && memberIds.has(edge.to);
+    if (edge.cliqueOnly) {
+      line.visible = inside;
+      line.material.opacity = inside ? 0.45 : 0;
+      return;
+    }
     line.material.opacity = inside ? 0.9 : 0.06;
   });
 
