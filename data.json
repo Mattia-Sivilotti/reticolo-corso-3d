@@ -6,73 +6,87 @@
       "highlightYellow": true
     }
   },
+%-----------------------------------------------------------------------------------------------------
+%-----------------------------------------------------------------------------------------------------
   "groups": [
     {
-      "id": "grp_sivi_marti_ele",
-      "name": "Gruppo Sivi-Marti-Ele",
+      "id": "re_del_caprino",
+      "name": "Gruppo re del caprino",
       "parentId": null,
-      "isRed": false,
+      "isRed": true,
       "color": "#38bdf8"
     },
+    %-----------------------------------------------------------------------------------------------------
     {
-      "id": "grp_lippi_giuse",
-      "name": "Gruppo Lippi-Giuse",
+      "id": "condominchia",
+      "name": "Gruppo condominchia",
       "parentId": null,
       "isRed": true,
       "color": "#f97316"
     },
+    %-----------------------------------------------------------------------------------------------------
     {
-      "id": "sub_ele_giuse",
-      "name": "Ele-Giuse",
-      "parentId": "grp_sivi_marti_ele",
+      "id": "Ele_Giuse",
+      "name": "Gruppo Ele-Giuse",
+      "parentId": null,
       "isRed": false,
       "color": "#7dd3fc"
     },
+    %-----------------------------------------------------------------------------------------------------
     {
-      "id": "sub_ele_marti",
-      "name": "Ele-Marti",
-      "parentId": "grp_sivi_marti_ele",
+      "id": "sub_Bea_Ele_Marti",
+      "name": "Bea_Ele-Marti",
+      "parentId": "re_del_caprino",
       "isRed": false,
       "color": "#bae6fd"
     }
   ],
+  
+%-----------------------------------------------------------------------------------------------------
+%-----------------------------------------------------------------------------------------------------
   "people": [
     {
       "id": "p_sivi",
       "name": "Sivi",
-      "groupIds": ["grp_sivi_marti_ele"],
-      "isYellow": false,
+      "groupIds": ["re_del_caprino"],
+      "isYellow": true,
       "notes": ""
     },
+    %-----------------------------------------------------------------------------------------------------
     {
       "id": "p_marti",
       "name": "Marti",
-      "groupIds": ["grp_sivi_marti_ele", "sub_ele_marti"],
-      "isYellow": false,
+      "groupIds": ["re_del_caprino", "sub_Bea_Ele_Marti"],
+      "isYellow": true,
       "notes": ""
     },
+    %-----------------------------------------------------------------------------------------------------
     {
       "id": "p_ele",
       "name": "Ele",
-      "groupIds": ["grp_sivi_marti_ele", "sub_ele_giuse", "sub_ele_marti"],
-      "isYellow": false,
+      "groupIds": ["re_del_caprino", "Ele_Giuse", "sub_Bea_Ele_Marti"],
+      "isYellow": true,
       "notes": ""
     },
+    %-----------------------------------------------------------------------------------------------------
     {
       "id": "p_lippi",
       "name": "Lippi",
-      "groupIds": ["grp_lippi_giuse"],
-      "isYellow": false,
+      "groupIds": ["condominchia"],
+      "isYellow": true,
       "notes": ""
     },
+    %-----------------------------------------------------------------------------------------------------
     {
       "id": "p_giuse",
       "name": "Giuse",
-      "groupIds": ["grp_lippi_giuse", "sub_ele_giuse"],
-      "isYellow": false,
+      "groupIds": ["condominchia", "Ele_Giuse"],
+      "isYellow": true,
       "notes": ""
     }
   ],
+%-----------------------------------------------------------------------------------------------------
+%-----------------------------------------------------------------------------------------------------
   "edges": [
     {
       "from": "p_sivi",
@@ -80,29 +94,35 @@
       "type": "link",
       "isEx": false
     },
+    %-----------------------------------------------------------------------------------------------------
     {
       "from": "p_sivi",
       "to": "p_ele",
       "type": "link",
       "isEx": false
     },
+    %-----------------------------------------------------------------------------------------------------
     {
       "from": "p_marti",
       "to": "p_ele",
       "type": "link",
       "isEx": false
     },
+    %-----------------------------------------------------------------------------------------------------
     {
       "from": "p_lippi",
       "to": "p_giuse",
       "type": "link",
       "isEx": false
     },
+    %-----------------------------------------------------------------------------------------------------
     {
       "from": "p_ele",
       "to": "p_giuse",
-      "type": "smile",
+      "type": "link",
       "isEx": false
     }
   ]
 }
+%-----------------------------------------------------------------------------------------------------
+%-----------------------------------------------------------------------------------------------------
