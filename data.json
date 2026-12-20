@@ -165,18 +165,7 @@
 
 
   "edges": [
-    {
-      "from": "p_lippi",
-      "to": "p_giuse",
-      "type": "link",
-      "isEx": false
-    },
-    {
-      "from": "p_ele",
-      "to": "p_giuse",
-      "type": "link",
-      "isEx": false
-    }
+
   ],
 
 
