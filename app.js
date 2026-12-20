@@ -1,6 +1,5 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js';
 
 const container = document.getElementById('scene-container');
 const scene = new THREE.Scene();
@@ -43,10 +42,7 @@ const nodeRings = new Map();        // id -> anello giallo
 const groupCentroids = new Map();   // groupId -> Vector3
 const edgeLines = [];               // { line, edge }
 const groupEdgeMeshes = [];         // { mesh, edge }
-
-const ORBITAL_RES = 30;
-const ORBITAL_BOUNDS = 12.5;
-let groupOrbitalMesh = null;
+const groupGlobes = [];             // Mesh dei globi semitrasparenti attivi
 
 const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
@@ -125,87 +121,64 @@ function computeGroupCentroids() {
   });
 }
 
-function clearGroupOrbital() {
-  if (!groupOrbitalMesh) return;
-  scene.remove(groupOrbitalMesh);
-  groupOrbitalMesh.geometry?.dispose();
-  if (Array.isArray(groupOrbitalMesh.material)) {
-    groupOrbitalMesh.material.forEach(m => m.dispose());
-  } else {
-    groupOrbitalMesh.material?.dispose();
+function clearGroupGlobes() {
+  while (groupGlobes.length) {
+    const globe = groupGlobes.pop();
+    scene.remove(globe);
+    globe.geometry?.dispose();
+    globe.material?.dispose();
   }
-  groupOrbitalMesh = null;
 }
 
-function buildGroupOrbital(group, memberIds) {
-  clearGroupOrbital();
-
-  const positions = [];
-  memberIds.forEach(id => {
-    const mesh = nodeMeshes.get(id);
-    if (mesh) positions.push(mesh.position);
-  });
-  if (!positions.length) return;
+// Globi semitrasparenti che rivestono i membri del gruppo (funziona bene anche se dispersi)
+function buildGroupGlobes(group, memberIds) {
+  clearGroupGlobes();
 
   const colorHex = group.color || (group.isRed ? '#f97316' : '#38bdf8');
-  const material = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color(colorHex),
-    transparent: true,
-    opacity: 0.34,
-    roughness: 0.16,
-    metalness: 0.05,
-    clearcoat: 0.8,
-    clearcoatRoughness: 0.14,
-    depthWrite: false,
-    side: THREE.FrontSide
+  const globeGeo = new THREE.SphereGeometry(1.15, 24, 24);
+
+  memberIds.forEach(id => {
+    const mesh = nodeMeshes.get(id);
+    if (!mesh) return;
+
+    const globeMat = new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color(colorHex),
+      transparent: true,
+      opacity: 0.24,
+      roughness: 0.2,
+      metalness: 0.05,
+      clearcoat: 0.6,
+      depthWrite: false,
+      side: THREE.FrontSide
+    });
+
+    const globe = new THREE.Mesh(globeGeo, globeMat);
+    globe.position.copy(mesh.position);
+    scene.add(globe);
+    groupGlobes.push(globe);
   });
+}
 
-  const mc = new MarchingCubes(ORBITAL_RES, material, false, false, 60000);
-  mc.scale.set(ORBITAL_BOUNDS, ORBITAL_BOUNDS, ORBITAL_BOUNDS);
-  mc.isolation = 0.35;
-  mc.reset();
+function getGroupPeers(personId) {
+  const person = personById.get(personId);
+  if (!person) return [];
 
-  const res = ORBITAL_RES;
-  const sigma = positions.length === 1 ? 0.22 : 0.19;
-  const invTwoSigma2 = 1 / (2 * sigma * sigma);
-  const pad = Math.ceil(sigma * 2.5 * res);
+  const myGroups = new Set(person.groupIds || []);
+  const peers = new Map(); // otherId -> groupName
 
-  const normPts = positions.map(p => new THREE.Vector3(
-    THREE.MathUtils.clamp(p.x / (2 * ORBITAL_BOUNDS) + 0.5, 0.1, 0.9),
-    THREE.MathUtils.clamp(p.y / (2 * ORBITAL_BOUNDS) + 0.5, 0.1, 0.9),
-    THREE.MathUtils.clamp(p.z / (2 * ORBITAL_BOUNDS) + 0.5, 0.1, 0.9)
-  ));
-
-  if (mc.field instanceof Float32Array) {
-    const field = mc.field;
-    for (const pt of normPts) {
-      const cx = Math.round(pt.x * res);
-      const cy = Math.round(pt.y * res);
-      const cz = Math.round(pt.z * res);
-
-      const x0 = Math.max(1, cx - pad), x1 = Math.min(res - 2, cx + pad);
-      const y0 = Math.max(1, cy - pad), y1 = Math.min(res - 2, cy + pad);
-      const z0 = Math.max(1, cz - pad), z1 = Math.min(res - 2, cz + pad);
-
-      for (let z = z0; z <= z1; z++) {
-        const dz = z / res - pt.z;
-        for (let y = y0; y <= y1; y++) {
-          const dy = y / res - pt.y;
-          for (let x = x0; x <= x1; x++) {
-            const dx = x / res - pt.x;
-            const d2 = dx * dx + dy * dy + dz * dz;
-            field[x + y * res + z * res * res] += Math.exp(-d2 * invTwoSigma2);
-          }
-        }
+  data.people.forEach(other => {
+    if (other.id === personId) return;
+    for (const gid of (other.groupIds || [])) {
+      if (!myGroups.has(gid)) continue;
+      const g = groupById.get(gid);
+      if (g?.noPersonGroupLinks) continue;
+      if (!peers.has(other.id)) {
+        peers.set(other.id, g?.name || gid);
       }
     }
-  } else if (typeof mc.addBall === 'function') {
-    normPts.forEach(pt => mc.addBall(pt.x, pt.y, pt.z, 0.14, 12));
-  }
+  });
 
-  mc.update();
-  scene.add(mc);
-  groupOrbitalMesh = mc;
+  return [...peers.entries()].map(([id, groupName]) => ({ id, groupName }));
 }
 
 function buildGraph() {
@@ -324,7 +297,7 @@ function buildGraph() {
     }
   });
 
-  // Macro-fasci tra gruppi (livello macro, indipendente da groupIds condivisi)
+  // Macro-fasci tra gruppi
   computeGroupCentroids();
   const seenPairs = new Set();
 
@@ -390,7 +363,7 @@ function applyFilters() {
 }
 
 function resetHighlight() {
-  clearGroupOrbital();
+  clearGroupGlobes();
   nodeMeshes.forEach(m => {
     m.material.transparent = false;
     m.material.opacity = 1;
@@ -412,14 +385,17 @@ function selectPerson(personId) {
   const p = personById.get(personId);
   if (!p) return;
 
-  clearGroupOrbital();
+  clearGroupGlobes();
+
+  const links = data.edges.filter(e => e.from === personId || e.to === personId);
+  const groupPeers = getGroupPeers(personId);
 
   const connected = new Set([personId]);
-  const links = data.edges.filter(e => e.from === personId || e.to === personId);
   links.forEach(e => {
     connected.add(e.from);
     connected.add(e.to);
   });
+  groupPeers.forEach(peer => connected.add(peer.id));
 
   nodeMeshes.forEach((m, id) => {
     const active = connected.has(id);
@@ -428,12 +404,17 @@ function selectPerson(personId) {
   });
 
   edgeLines.forEach(({ line, edge }) => {
+    const touchesPerson = edge.from === personId || edge.to === personId;
+    const betweenConnected = connected.has(edge.from) && connected.has(edge.to);
+
     if (edge.cliqueOnly) {
-      line.visible = false;
+      const groupObj = groupById.get(edge.groupId);
+      const showClique = !groupObj?.noPersonGroupLinks && touchesPerson && betweenConnected;
+      line.visible = showClique;
+      line.material.opacity = showClique ? 0.65 : 0;
       return;
     }
-    const isMine = edge.from === personId || edge.to === personId;
-    line.material.opacity = isMine ? 1 : 0.08;
+    line.material.opacity = touchesPerson ? 1 : 0.08;
   });
 
   groupEdgeMeshes.forEach(({ mesh }) => {
@@ -457,13 +438,22 @@ function selectPerson(personId) {
     })
     .join('');
 
+  const peersHtml = groupPeers
+    .map(peer => {
+      const other = personById.get(peer.id);
+      return `<div class="list-item" data-person-id="${peer.id}">${other?.name || peer.id} <span class="search-tag">(${peer.groupName})</span></div>`;
+    })
+    .join('');
+
   drawerContent.innerHTML = `
     <h2>${p.name}${p.isYellow ? '<span class="badge yellow">Giallo</span>' : ''}</h2>
     ${p.notes ? `<p style="font-size:0.86rem;color:#cbd5e1;margin-bottom:8px;">${p.notes}</p>` : ''}
     <h3>Gruppi</h3>
     <div>${groupsHtml || '<span class="search-tag">Nessun gruppo</span>'}</div>
-    <h3>Collegamenti (${links.length})</h3>
-    <div>${linksHtml || '<span class="search-tag">Nessun collegamento</span>'}</div>
+    <h3>Collegamenti diretti (${links.length})</h3>
+    <div>${linksHtml || '<span class="search-tag">Nessun collegamento diretto</span>'}</div>
+    <h3>Membri dei gruppi (${groupPeers.length})</h3>
+    <div>${peersHtml || '<span class="search-tag">Nessun membro</span>'}</div>
   `;
   drawer.classList.remove('hidden');
   bindDrawerClicks();
@@ -476,7 +466,7 @@ function selectGroup(groupId) {
   const members = data.people.filter(p => (p.groupIds || []).includes(groupId));
   const memberIds = new Set(members.map(m => m.id));
 
-  buildGroupOrbital(g, memberIds);
+  buildGroupGlobes(g, memberIds);
 
   nodeMeshes.forEach((m, id) => {
     const active = memberIds.has(id);
@@ -487,8 +477,9 @@ function selectGroup(groupId) {
   edgeLines.forEach(({ line, edge }) => {
     const inside = memberIds.has(edge.from) && memberIds.has(edge.to);
     if (edge.cliqueOnly) {
-      line.visible = inside;
-      line.material.opacity = inside ? 0.45 : 0;
+      const showClique = !g.noPersonGroupLinks && inside;
+      line.visible = showClique;
+      line.material.opacity = showClique ? 0.45 : 0;
       return;
     }
     line.material.opacity = inside ? 0.9 : 0.06;
