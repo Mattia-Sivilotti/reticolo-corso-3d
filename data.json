@@ -156,24 +156,6 @@
 
   "edges": [
     {
-      "from": "p_sivi",
-      "to": "p_marti",
-      "type": "link",
-      "isEx": false
-    },
-    {
-      "from": "p_sivi",
-      "to": "p_ele",
-      "type": "link",
-      "isEx": false
-    },
-    {
-      "from": "p_marti",
-      "to": "p_ele",
-      "type": "link",
-      "isEx": false
-    },
-    {
       "from": "p_lippi",
       "to": "p_giuse",
       "type": "link",
