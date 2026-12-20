@@ -489,4 +489,54 @@ searchInput.addEventListener('input', () => {
   }
 
   searchResults.innerHTML = matches
-    .map(m => `<div class="search-item" data
+    .map(m => `<div class="search-item" data-type="${m.type}" data-id="${m.id}"><span>${m.label}</span><span class="search-tag">${m.type === 'person' ? 'Persona' : 'Gruppo'}</span></div>`)
+    .join('');
+  searchResults.classList.remove('hidden');
+
+  searchResults.querySelectorAll('.search-item').forEach(item => {
+    item.addEventListener('click', () => {
+      searchResults.classList.add('hidden');
+      searchInput.value = '';
+      if (item.dataset.type === 'person') selectPerson(item.dataset.id);
+      else selectGroup(item.dataset.id);
+    });
+  });
+});
+
+// Clic diretto sui nodi 3D
+renderer.domElement.addEventListener('click', event => {
+  pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
+  pointer.y = -(event.clientY / window.innerHeight) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+  const hits = raycaster.intersectObjects([...nodeMeshes.values()]);
+  if (hits.length > 0) {
+    selectPerson(hits[0].object.userData.personId);
+  }
+});
+
+toggleEx.addEventListener('change', applyFilters);
+toggleYellow.addEventListener('change', applyFilters);
+toggleMacro.addEventListener('change', applyFilters);
+btnReset.addEventListener('click', () => {
+  drawer.classList.add('hidden');
+  resetHighlight();
+});
+drawerClose.addEventListener('click', () => {
+  drawer.classList.add('hidden');
+  resetHighlight();
+});
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// Loop di animazione
+function animate() {
+  requestAnimationFrame(animate);
+  controls.update();
+  nodeRings.forEach(ring => ring.lookAt(camera.position));
+  renderer.render(scene, camera);
+}
+animate();
