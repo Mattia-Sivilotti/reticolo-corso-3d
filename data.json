@@ -25,6 +25,8 @@
       "parentId": null,
       "isRed": true,
       "color": "#f97316"
+      "fullClique": true,
+      "cliqueOnly": true
     },
     {
       "id": "ele_giuse",
@@ -32,6 +34,8 @@
       "parentId": null,
       "isRed": false,
       "color": "#7dd3fc"
+      "fullClique": true,
+      "cliqueOnly": true
     },
     {
       "id": "sub_bea_ele_marti",
@@ -39,6 +43,8 @@
       "parentId": "re_del_caprino",
       "isRed": false,
       "color": "#bae6fd"
+      "fullClique": true,
+      "cliqueOnly": true
     },
     {
       "id": "sub_leo_giulioprofeta",
@@ -46,6 +52,8 @@
       "parentId": "re_del_caprino",
       "isRed": false,
       "color": "#7dd3fc"
+      "fullClique": true,
+      "cliqueOnly": true
     },
     {
       "id": "fabio_lippi",
@@ -53,6 +61,8 @@
       "parentId": null,
       "isRed": false,
       "color": "#a78bfa"
+      "fullClique": true,
+      "cliqueOnly": true
     }
   ],
 
