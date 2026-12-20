@@ -25,19 +25,26 @@
       "color": "#f97316"
     },
     {
-      "id": "Ele_Giuse",
+      "id": "ele_giuse",
       "name": "Gruppo Ele-Giuse",
       "parentId": null,
       "isRed": false,
       "color": "#7dd3fc"
     },
     {
-      "id": "sub_Bea_Ele_Marti",
+      "id": "sub_bea_ele_marti",
       "name": "Bea-Ele-Marti",
       "parentId": "re_del_caprino",
       "isRed": false,
       "color": "#bae6fd"
-    }
+    },
+    {
+      "id": "sub_leo_giulioprofeta",
+      "name": "Residenza Leo",
+      "parentId": "re_del_caprino",
+      "isRed": false,
+      "color": "#7dd3fc"
+    },
   ],
 
 
@@ -53,14 +60,14 @@
     {
       "id": "p_marti",
       "name": "Marti",
-      "groupIds": ["re_del_caprino", "sub_Bea_Ele_Marti"],
+      "groupIds": ["re_del_caprino", "sub_bea_ele_marti"],
       "isYellow": true,
       "notes": ""
     },
     {
       "id": "p_ele",
       "name": "Ele",
-      "groupIds": ["re_del_caprino", "Ele_Giuse", "sub_Bea_Ele_Marti"],
+      "groupIds": ["re_del_caprino", "ele_giuse", "sub_bea_ele_marti"],
       "isYellow": true,
       "notes": ""
     },
@@ -74,7 +81,63 @@
     {
       "id": "p_giuse",
       "name": "Giuse",
-      "groupIds": ["condominchia", "Ele_Giuse"],
+      "groupIds": ["condominchia", "ele_giuse"],
+      "isYellow": true,
+      "notes": ""
+    }
+    {
+      "id": "p_lore",
+      "name": "Lore",
+      "groupIds": ["re_del_caprino"],
+      "isYellow": true,
+      "notes": ""
+    },
+    {
+      "id": "p_ale",
+      "name": "Ale",
+      "groupIds": ["re_del_caprino"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_leo",
+      "name": "Leo",
+      "groupIds": ["re_del_caprino", "sub_leo_giulioprofeta"],
+      "isYellow": true,
+      "notes": ""
+    },
+    {
+      "id": "p_luca",
+      "name": "Luca",
+      "groupIds": ["re_del_caprino"],
+      "isYellow": true,
+      "notes": ""
+    },
+    {
+      "id": "p_fabio_ghana",
+      "name": "Fabio (\"Ghana\")",
+      "groupIds": ["re_del_caprino"],
+      "isYellow": true,
+      "notes": ""
+    },
+    {
+      "id": "p_giulio",
+      "name": "Giulio",
+      "groupIds": ["re_del_caprino"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_giulio_profeta",
+      "name": "Giulio (\"profeta\")",
+      "groupIds": ["re_del_caprino", "sub_leo_giulioprofeta"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_bea",
+      "name": "Bea",
+      "groupIds": ["re_del_caprino", "sub_bea_ele_marti"],
       "isYellow": true,
       "notes": ""
     }
@@ -83,36 +146,7 @@
 
   
   "edges": [
-    {
-      "from": "p_sivi",
-      "to": "p_marti",
-      "type": "link",
-      "isEx": false
-    },
-    {
-      "from": "p_sivi",
-      "to": "p_ele",
-      "type": "link",
-      "isEx": false
-    },
-    {
-      "from": "p_marti",
-      "to": "p_ele",
-      "type": "link",
-      "isEx": false
-    },
-    {
-      "from": "p_lippi",
-      "to": "p_giuse",
-      "type": "link",
-      "isEx": false
-    },
-    {
-      "from": "p_ele",
-      "to": "p_giuse",
-      "type": "link",
-      "isEx": false
-    }
+   
   ],
 
 
