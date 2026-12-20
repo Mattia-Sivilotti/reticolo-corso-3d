@@ -12,14 +12,16 @@
   "groups": [
     {
       "id": "re_del_caprino",
-      "name": "Gruppo re del caprino",
+      "name": "Re del caprino",
       "parentId": null,
       "isRed": true,
-      "color": "#38bdf8"
+      "color": "#38bdf8",
+      "fullClique": true,
+      "cliqueOnly": true
     },
     {
       "id": "condominchia",
-      "name": "Gruppo condominchia",
+      "name": "Condominchia",
       "parentId": null,
       "isRed": true,
       "color": "#f97316"
@@ -45,6 +47,13 @@
       "isRed": false,
       "color": "#7dd3fc"
     },
+    {
+      "id": "fabio_lippi",
+      "name": "Fabio-Lippi",
+      "parentId": null,
+      "isRed": false,
+      "color": "#a78bfa"
+    }
   ],
 
 
@@ -74,7 +83,7 @@
     {
       "id": "p_lippi",
       "name": "Lippi",
-      "groupIds": ["condominchia"],
+      "groupIds": ["condominchia", "fabio_lippi"],
       "isYellow": true,
       "notes": ""
     },
@@ -84,7 +93,7 @@
       "groupIds": ["condominchia", "ele_giuse"],
       "isYellow": true,
       "notes": ""
-    }
+    },
     {
       "id": "p_lore",
       "name": "Lore",
@@ -116,7 +125,7 @@
     {
       "id": "p_fabio_ghana",
       "name": "Fabio (\"Ghana\")",
-      "groupIds": ["re_del_caprino"],
+      "groupIds": ["re_del_caprino", "gruppo_fabio_lippi"],
       "isYellow": true,
       "notes": ""
     },
@@ -142,11 +151,11 @@
       "notes": ""
     }
   ],
-
-
+  
+  
   
   "edges": [
-   
+    
   ],
 
 
@@ -158,6 +167,6 @@
       "type": "link",
       "isEx": false,
       "notes": "Relazione diretta tra macro-gruppi"
-    }
+    },
   ]
 }
