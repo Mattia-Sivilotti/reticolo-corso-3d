@@ -31,12 +31,14 @@ const shellMat = new THREE.MeshBasicMaterial({
 });
 scene.add(new THREE.Mesh(shellGeo, shellMat));
 
-let data = { groups: [], people: [], edges: [] };
+let data = { groups: [], people: [], edges: [], groupEdges: [] };
 const groupById = new Map();
 const personById = new Map();
-const nodeMeshes = new Map();   // id -> Mesh
-const nodeRings = new Map();    // id -> anello giallo
-const edgeLines = [];           // { line, edge }
+const nodeMeshes = new Map();       // id -> Mesh
+const nodeRings = new Map();        // id -> anello giallo
+const groupCentroids = new Map();   // groupId -> Vector3
+const edgeLines = [];               // { line, edge }
+const groupEdgeMeshes = [];         // { mesh, edge }
 
 const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
@@ -50,6 +52,16 @@ const drawer = document.getElementById('drawer');
 const drawerContent = document.getElementById('drawer-content');
 const drawerClose = document.getElementById('drawer-close');
 
+// Aggiunge il toggle "Macro-fasci" nella barra filtri senza richiedere modifiche a index.html
+const filtersBar = document.querySelector('.filters');
+const macroLabel = document.createElement('label');
+const toggleMacro = document.createElement('input');
+toggleMacro.type = 'checkbox';
+toggleMacro.id = 'toggle-macro';
+toggleMacro.checked = true;
+macroLabel.append(toggleMacro, ' Macro-fasci');
+filtersBar.insertBefore(macroLabel, btnReset);
+
 // Caricamento dati
 fetch('./data.json')
   .then(r => {
@@ -57,10 +69,18 @@ fetch('./data.json')
     return r.json();
   })
   .then(json => {
-    data = json;
+    data = {
+      groups: json.groups || [],
+      people: json.people || [],
+      edges: json.edges || [],
+      groupEdges: json.groupEdges || []
+    };
     if (data.meta?.defaults) {
       toggleEx.checked = Boolean(data.meta.defaults.showEx);
       toggleYellow.checked = data.meta.defaults.highlightYellow !== false;
+      if (typeof data.meta.defaults.showMacroEdges === 'boolean') {
+        toggleMacro.checked = data.meta.defaults.showMacroEdges;
+      }
     }
     buildGraph();
     applyFilters();
@@ -70,7 +90,6 @@ fetch('./data.json')
   });
 
 function getSpherePosition(index, total, radius = 9) {
-  // Distribuzione uniforme su sfera (Fibonacci sphere)
   const y = 1 - (index / Math.max(total - 1, 1)) * 2;
   const r = Math.sqrt(Math.max(0, 1 - y * y));
   const goldenAngle = Math.PI * (3 - Math.sqrt(5));
@@ -78,7 +97,32 @@ function getSpherePosition(index, total, radius = 9) {
   return new THREE.Vector3(Math.cos(theta) * r * radius, y * radius, Math.sin(theta) * r * radius);
 }
 
+function computeGroupCentroids() {
+  groupCentroids.clear();
+  data.groups.forEach((g, idx) => {
+    const members = data.people.filter(p => (p.groupIds || []).includes(g.id));
+    if (!members.length) {
+      groupCentroids.set(g.id, getSpherePosition(idx, Math.max(data.groups.length, 1), 6.5));
+      return;
+    }
+    const sum = new THREE.Vector3();
+    members.forEach(m => {
+      const mesh = nodeMeshes.get(m.id);
+      if (mesh) sum.add(mesh.position);
+    });
+    sum.divideScalar(members.length);
+    groupCentroids.set(g.id, sum);
+  });
+}
+
 function buildGraph() {
+  groupById.clear();
+  personById.clear();
+  nodeMeshes.clear();
+  nodeRings.clear();
+  edgeLines.length = 0;
+  groupEdgeMeshes.length = 0;
+
   data.groups.forEach(g => groupById.set(g.id, g));
   data.people.forEach(p => personById.set(p.id, p));
 
@@ -103,7 +147,6 @@ function buildGraph() {
     scene.add(mesh);
     nodeMeshes.set(p.id, mesh);
 
-    // Anello per i nomi in giallo
     if (p.isYellow) {
       const ringMat = new THREE.MeshBasicMaterial({
         color: 0xfacc15,
@@ -118,7 +161,7 @@ function buildGraph() {
     }
   });
 
-  // Archi / collegamenti
+  // Archi individuali (livello micro)
   data.edges.forEach(edge => {
     const a = nodeMeshes.get(edge.from);
     const b = nodeMeshes.get(edge.to);
@@ -134,14 +177,56 @@ function buildGraph() {
     scene.add(line);
     edgeLines.push({ line, edge });
   });
+
+  // Macro-fasci tra gruppi (livello macro, indipendente da groupIds condivisi)
+  computeGroupCentroids();
+  const seenPairs = new Set();
+
+  data.groupEdges.forEach(edge => {
+    const gA = groupById.get(edge.fromGroup);
+    const gB = groupById.get(edge.toGroup);
+    if (!gA || !gB || gA.id === gB.id) return;
+
+    const pairKey = [gA.id, gB.id].sort().join('::');
+    if (seenPairs.has(pairKey)) return;
+    seenPairs.add(pairKey);
+
+    const start = groupCentroids.get(gA.id);
+    const end = groupCentroids.get(gB.id);
+    if (!start || !end) return;
+
+    const dir = new THREE.Vector3().subVectors(end, start);
+    const len = dir.length();
+    if (len < 0.001) return;
+
+    const cylGeo = new THREE.CylinderGeometry(0.18, 0.18, len, 14, 1, true);
+    const colorHex = edge.isEx ? 0x64748b : (edge.type === 'smile' ? 0xfacc15 : 0xf97316);
+    const cylMat = new THREE.MeshBasicMaterial({
+      color: colorHex,
+      transparent: true,
+      opacity: edge.isEx ? 0.35 : 0.72
+    });
+
+    const mesh = new THREE.Mesh(cylGeo, cylMat);
+    mesh.position.copy(start).add(end).multiplyScalar(0.5);
+    mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+    scene.add(mesh);
+    groupEdgeMeshes.push({ mesh, edge });
+  });
 }
 
 function applyFilters() {
   const showEx = toggleEx.checked;
   const highlightYellow = toggleYellow.checked;
+  const showMacro = toggleMacro.checked;
 
   edgeLines.forEach(({ line, edge }) => {
     line.visible = edge.isEx ? showEx : true;
+  });
+
+  groupEdgeMeshes.forEach(({ mesh, edge }) => {
+    const exOk = edge.isEx ? showEx : true;
+    mesh.visible = showMacro && exOk;
   });
 
   nodeRings.forEach(ring => {
@@ -163,6 +248,9 @@ function resetHighlight() {
   });
   edgeLines.forEach(({ line }) => {
     line.material.opacity = line.material.isLineDashedMaterial ? 0.55 : 0.75;
+  });
+  groupEdgeMeshes.forEach(({ mesh, edge }) => {
+    mesh.material.opacity = edge.isEx ? 0.35 : 0.72;
   });
   applyFilters();
 }
@@ -186,11 +274,13 @@ function selectPerson(personId) {
 
   edgeLines.forEach(({ line, edge }) => {
     const isMine = edge.from === personId || edge.to === personId;
-    line.visible = edge.isEx ? (toggleEx.checked && isMine) || (toggleEx.checked && !isMine) : true;
     line.material.opacity = isMine ? 1 : 0.08;
   });
 
-  // Costruzione scheda nel drawer
+  groupEdgeMeshes.forEach(({ mesh }) => {
+    mesh.material.opacity = 0.15;
+  });
+
   const groupsHtml = (p.groupIds || [])
     .map(gid => {
       const g = groupById.get(gid);
@@ -238,12 +328,32 @@ function selectGroup(groupId) {
     line.material.opacity = inside ? 0.9 : 0.06;
   });
 
+  const macroLinks = data.groupEdges.filter(
+    e => e.fromGroup === groupId || e.toGroup === groupId
+  );
+
+  groupEdgeMeshes.forEach(({ mesh, edge }) => {
+    const mine = edge.fromGroup === groupId || edge.toGroup === groupId;
+    mesh.material.opacity = mine ? 0.95 : 0.1;
+  });
+
+  const macroHtml = macroLinks
+    .map(e => {
+      const otherId = e.fromGroup === groupId ? e.toGroup : e.fromGroup;
+      const other = groupById.get(otherId);
+      const tag = e.isEx ? 'ex' : e.type;
+      return `<div class="list-item" data-group-id="${otherId}">${other?.name || otherId} <span class="search-tag">(${tag})</span></div>`;
+    })
+    .join('');
+
   const membersHtml = members
     .map(m => `<div class="list-item" data-person-id="${m.id}">${m.name} ${m.isYellow ? '★' : ''}</div>`)
     .join('');
 
   drawerContent.innerHTML = `
     <h2>${g.name} ${g.isRed ? '<span class="badge red">Rosso</span>' : ''}</h2>
+    <h3>Relazioni macro (${macroLinks.length})</h3>
+    <div>${macroHtml || '<span class="search-tag">Nessuna relazione macro</span>'}</div>
     <h3>Membri (${members.length})</h3>
     <div>${membersHtml || '<span class="search-tag">Nessun membro</span>'}</div>
   `;
@@ -310,6 +420,7 @@ renderer.domElement.addEventListener('click', event => {
 
 toggleEx.addEventListener('change', applyFilters);
 toggleYellow.addEventListener('change', applyFilters);
+toggleMacro.addEventListener('change', applyFilters);
 btnReset.addEventListener('click', () => {
   drawer.classList.add('hidden');
   resetHighlight();
@@ -329,7 +440,6 @@ window.addEventListener('resize', () => {
 function animate() {
   requestAnimationFrame(animate);
   controls.update();
-  // Orienta gli anelli gialli verso la camera
   nodeRings.forEach(ring => ring.lookAt(camera.position));
   renderer.render(scene, camera);
 }
