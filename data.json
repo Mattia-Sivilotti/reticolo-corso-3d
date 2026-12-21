@@ -47,6 +47,78 @@
       "cliqueOnly": true
     },
     {
+      "id": "gruppo_alice_carlo_cata_catta_chiara_giacomo_irene_marta_rochinotti",
+      "name": "Gruppo Alice-Carlo-Cata-Catta-Chiara-Giacomo-Irene-Marta-Rochinotti",
+      "parentId": null,
+      "isRed": false,
+      "color": "#34d399",
+      "fullClique": true,
+      "cliqueOnly": true
+    },
+    {
+      "id": "sub_alice_chiara_irene",
+      "name": "Gruppo Alice-Chiara-Irene",
+      "parentId": "gruppo_alice_carlo_cata_catta_chiara_giacomo_irene_marta_rochinotti",
+      "isRed": false,
+      "color": "#6ee7b7",
+      "fullClique": true,
+      "cliqueOnly": true
+    },
+    {
+      "id": "sub_carlo_cata_rochinotti",
+      "name": "Gruppo Carlo-Cata-Rochinotti",
+      "parentId": "gruppo_alice_carlo_cata_catta_chiara_giacomo_irene_marta_rochinotti",
+      "isRed": false,
+      "color": "#a7f3d0",
+      "fullClique": true,
+      "cliqueOnly": true
+    },
+    {
+      "id": "gruppo_chiara_federica_stella",
+      "name": "Gruppo Chiara-Federica Stella",
+      "parentId": null,
+      "isRed": false,
+      "color": "#f472b6",
+      "fullClique": true,
+      "cliqueOnly": true
+    },
+    {
+      "id": "esercizi_nonna_elettronica",
+      "name": "esercizi nonna-elettronica",
+      "parentId": null,
+      "isRed": false,
+      "color": "#fbbf24",
+      "fullClique": true,
+      "cliqueOnly": true
+    },
+    {
+      "id": "gruppo_j_cuore_spezzato",
+      "name": "gruppo J cuore spezzato",
+      "parentId": null,
+      "isRed": false,
+      "color": "#f43f5e",
+      "fullClique": true,
+      "cliqueOnly": true
+    },
+    {
+      "id": "sub_gaia_bernasconi_lorenzo_andrisano",
+      "name": "Gruppo Gaia Bernasconi-Lorenzo Andrisano",
+      "parentId": "gruppo_j_cuore_spezzato",
+      "isRed": false,
+      "color": "#fda4af",
+      "fullClique": true,
+      "cliqueOnly": true
+    },
+    {
+      "id": "sub_fra_bionda_tonnetto_sottotaglia",
+      "name": "Gruppo Fra (bionda)-Tonnetto sottotaglia",
+      "parentId": "gruppo_j_cuore_spezzato",
+      "isRed": false,
+      "color": "#fecdd3",
+      "fullClique": true,
+      "cliqueOnly": true
+    },
+    {
       "id": "ele_giuse",
       "name": "Gruppo Ele-Giuse",
       "parentId": null,
@@ -111,7 +183,7 @@
     {
       "id": "p_lippi",
       "name": "Lippi",
-      "groupIds": ["condominchia", "fabio_lippi", "sexy_fuggetta"],
+      "groupIds": ["condominchia", "fabio_lippi", "sexy_fuggetta", "esercizi_nonna_elettronica"],
       "isYellow": true,
       "notes": ""
     },
@@ -188,14 +260,14 @@
     {
       "id": "p_fra_bionda",
       "name": "Fra (bionda)",
-      "groupIds": ["condominchia", "sub_caffettino_al_bar"],
+      "groupIds": ["condominchia", "sub_caffettino_al_bar", "gruppo_j_cuore_spezzato", "sub_fra_bionda_tonnetto_sottotaglia"],
       "isYellow": true,
       "notes": ""
     },
     {
       "id": "p_isa",
       "name": "Isa",
-      "groupIds": ["condominchia", "sub_caffettino_al_bar"],
+      "groupIds": ["condominchia", "sub_caffettino_al_bar", "gruppo_j_cuore_spezzato"],
       "isYellow": true,
       "notes": ""
     },
@@ -251,97 +323,24 @@
     {
       "id": "p_catta",
       "name": "Catta",
-      "groupIds": ["sexy_fuggetta"],
+      "groupIds": ["sexy_fuggetta", "gruppo_alice_carlo_cata_catta_chiara_giacomo_irene_marta_rochinotti"],
       "isYellow": true,
       "notes": ""
     },
     {
       "id": "p_cata",
       "name": "Cata",
-      "groupIds": ["sexy_fuggetta"],
+      "groupIds": ["sexy_fuggetta", "gruppo_alice_carlo_cata_catta_chiara_giacomo_irene_marta_rochinotti", "sub_carlo_cata_rochinotti"],
       "isYellow": false,
       "notes": ""
     },
     {
-      "id": "p_lore",
-      "name": "Lore",
-      "groupIds": ["re_del_caprino"],
-      "isYellow": true,
-      "notes": ""
-    },
-    {
-      "id": "p_ale",
-      "name": "Ale",
-      "groupIds": ["re_del_caprino"],
+      "id": "p_carlo",
+      "name": "Carlo",
+      "groupIds": ["gruppo_alice_carlo_cata_catta_chiara_giacomo_irene_marta_rochinotti", "sub_carlo_cata_rochinotti", "esercizi_nonna_elettronica"],
       "isYellow": false,
       "notes": ""
     },
     {
-      "id": "p_leo",
-      "name": "Leo",
-      "groupIds": ["re_del_caprino", "sub_leo_giulioprofeta"],
-      "isYellow": true,
-      "notes": ""
-    },
-    {
-      "id": "p_luca",
-      "name": "Luca",
-      "groupIds": ["re_del_caprino"],
-      "isYellow": true,
-      "notes": ""
-    },
-    {
-      "id": "p_fabio_ghana",
-      "name": "Fabio (\"Ghana\")",
-      "groupIds": ["re_del_caprino", "fabio_lippi"],
-      "isYellow": true,
-      "notes": ""
-    },
-    {
-      "id": "p_giulio",
-      "name": "Giulio",
-      "groupIds": ["re_del_caprino"],
-      "isYellow": false,
-      "notes": ""
-    },
-    {
-      "id": "p_giulio_profeta",
-      "name": "Giulio (\"profeta\")",
-      "groupIds": ["re_del_caprino", "sub_leo_giulioprofeta"],
-      "isYellow": false,
-      "notes": ""
-    },
-    {
-      "id": "p_bea",
-      "name": "Bea",
-      "groupIds": ["re_del_caprino", "sub_bea_ele_marti"],
-      "isYellow": true,
-      "notes": ""
-    }
-  ],
-
-
-
-  "edges": [
-
-  ],
-
-
-
-  "groupEdges": [
-    {
-      "fromGroup": "re_del_caprino",
-      "toGroup": "condominchia",
-      "type": "link",
-      "isEx": false,
-      "notes": "Relazione diretta tra macro-gruppi"
-    },
-    {
-      "fromGroup": "condominchia",
-      "toGroup": "sexy_fuggetta",
-      "type": "link",
-      "isEx": false,
-      "notes": "Relazione diretta tra macro-gruppi"
-    }
-  ]
-}
+      "id": "p_rochinotti",
+      "name": "Rochinotti",
