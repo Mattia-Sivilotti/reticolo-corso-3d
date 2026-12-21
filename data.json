@@ -203,7 +203,7 @@
       "id": "grillario_santificato",
       "name": "Grillario santificato",
       "parentId": null,
-      "isRed": false,
+      "isRed": true,
       "color": "#fb7185",
       "fullClique": true,
       "cliqueOnly": true
