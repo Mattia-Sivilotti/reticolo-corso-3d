@@ -654,4 +654,215 @@
       "id": "p_laura",
       "name": "Laura",
       "groupIds": ["photonic_crystals", "ingegneria_matematica"],
-      "isYellow": true
+      "isYellow": true,
+      "notes": ""
+    },
+    {
+      "id": "p_cecilia",
+      "name": "Cecilia",
+      "groupIds": ["gruppo_cecilia"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_noemi",
+      "name": "Noemi",
+      "groupIds": ["ingegneria_matematica"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_dal_maso",
+      "name": "Dal Maso",
+      "groupIds": ["prima_fila"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_fausto",
+      "name": "Fausto",
+      "groupIds": ["prima_fila"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_filippo",
+      "name": "Filippo",
+      "groupIds": ["prima_fila"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_viola",
+      "name": "Viola",
+      "groupIds": ["prima_fila"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_guerriero_dragone",
+      "name": "\"Guerriero dragone\"",
+      "groupIds": ["prima_fila"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_gaia",
+      "name": "Gaia",
+      "groupIds": ["gruppo_gaia_sivi"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_tonnetto_sottotaglia",
+      "name": "\"Tonnetto sottotaglia\"",
+      "groupIds": ["gruppo_j_cuore_spezzato", "sub_fra_bionda_tonnetto_sottotaglia"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_j_cuore_spezzato",
+      "name": "\"J cuore spezzato\"",
+      "groupIds": ["gruppo_j_cuore_spezzato"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_cannetta",
+      "name": "Cannetta",
+      "groupIds": ["gruppo_j_cuore_spezzato"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_marangon",
+      "name": "Marangon",
+      "groupIds": ["gruppo_j_cuore_spezzato"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_lorenzo_andrisano",
+      "name": "Lorenzo Andrisano",
+      "groupIds": ["gruppo_j_cuore_spezzato", "sub_gaia_bernasconi_lorenzo_andrisano"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_gaia_bernasconi",
+      "name": "Gaia Bernasconi",
+      "groupIds": ["gruppo_j_cuore_spezzato", "sub_gaia_bernasconi_lorenzo_andrisano"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_lore",
+      "name": "Lore",
+      "groupIds": ["re_del_caprino"],
+      "isYellow": true,
+      "notes": ""
+    },
+    {
+      "id": "p_ale",
+      "name": "Ale",
+      "groupIds": ["re_del_caprino"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_leo",
+      "name": "Leo",
+      "groupIds": ["re_del_caprino", "sub_leo_giulioprofeta"],
+      "isYellow": true,
+      "notes": ""
+    },
+    {
+      "id": "p_luca",
+      "name": "Luca",
+      "groupIds": ["re_del_caprino"],
+      "isYellow": true,
+      "notes": ""
+    },
+    {
+      "id": "p_fabio_ghana",
+      "name": "Fabio (\"Ghana\")",
+      "groupIds": ["re_del_caprino", "fabio_lippi"],
+      "isYellow": true,
+      "notes": ""
+    },
+    {
+      "id": "p_giulio",
+      "name": "Giulio",
+      "groupIds": ["re_del_caprino"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_giulio_profeta",
+      "name": "Giulio (\"profeta\")",
+      "groupIds": ["re_del_caprino", "sub_leo_giulioprofeta"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_bea",
+      "name": "Bea",
+      "groupIds": ["re_del_caprino", "sub_bea_ele_marti"],
+      "isYellow": true,
+      "notes": ""
+    }
+  ],
+
+
+
+  "edges": [
+
+  ],
+
+
+
+  "groupEdges": [
+    {
+      "fromGroup": "re_del_caprino",
+      "toGroup": "condominchia",
+      "type": "link",
+      "isEx": false,
+      "notes": "Relazione diretta tra macro-gruppi"
+    },
+    {
+      "fromGroup": "condominchia",
+      "toGroup": "sexy_fuggetta",
+      "type": "link",
+      "isEx": false,
+      "notes": "Relazione diretta tra macro-gruppi"
+    },
+    {
+      "fromGroup": "sub_carlo_cata_rochinotti",
+      "toGroup": "sexy_fuggetta",
+      "type": "link",
+      "isEx": false,
+      "notes": "Interazione diretta con Sexy Fuggetta"
+    },
+    {
+      "fromGroup": "sub_alice_chiara_irene",
+      "toGroup": "sexy_fuggetta",
+      "type": "link",
+      "isEx": false,
+      "notes": "Relazione diretta con Sexy Fuggetta"
+    },
+    {
+      "fromGroup": "gym_bros",
+      "toGroup": "condominchia",
+      "type": "link",
+      "isEx": false,
+      "notes": "Interazione diretta con Condominchia"
+    },
+    {
+      "fromGroup": "gruppo_cecilia",
+      "toGroup": "photonic_crystals",
+      "type": "link",
+      "isEx": false,
+      "notes": "Macrocollegamento con photonic crystals"
+    }
+  ]
+}
