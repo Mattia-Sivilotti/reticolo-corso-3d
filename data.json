@@ -272,6 +272,15 @@
       "cliqueOnly": true
     },
     {
+      "id": "gruppo_gaia",
+      "name": "Gaia",
+      "parentId": null,
+      "isRed": false,
+      "color": "#22d3ee",
+      "fullClique": false,
+      "cliqueOnly": false
+    },
+    {
       "id": "amici_veneti",
       "name": "Amici veneti",
       "parentId": null,
@@ -369,6 +378,15 @@
       "color": "#818cf8",
       "fullClique": true,
       "cliqueOnly": true
+    },
+    {
+      "id": "gruppo_alberto_venuto",
+      "name": "Alberto Venuto",
+      "parentId": null,
+      "isRed": false,
+      "color": "#818cf8",
+      "fullClique": false,
+      "cliqueOnly": false
     },
     {
       "id": "gruppo_flavia_giulia_valeria",
@@ -871,7 +889,7 @@
     {
       "id": "p_gaia",
       "name": "Gaia",
-      "groupIds": ["gruppo_gaia_sivi"],
+      "groupIds": ["gruppo_gaia_sivi", "gruppo_gaia"],
       "isYellow": false,
       "notes": ""
     },
@@ -1148,7 +1166,7 @@
     {
       "id": "p_alberto_venuto",
       "name": "Alberto Venuto",
-      "groupIds": ["gruppo_alessandro_orlem_alberto_venuto_mattia_rumolo"],
+      "groupIds": ["gruppo_alessandro_orlem_alberto_venuto_mattia_rumolo", "gruppo_alberto_venuto"],
       "isYellow": false,
       "notes": ""
     },
@@ -1298,7 +1316,7 @@
     },
     {
       "fromGroup": "amici_veneti",
-      "toGroup": "gruppo_gaia_sivi",
+      "toGroup": "gruppo_gaia",
       "type": "link",
       "isEx": false,
       "notes": "Relazione con Gaia"
@@ -1318,7 +1336,7 @@
       "notes": "Collegamento di Marti con Amici veneti"
     },
     {
-      "fromGroup": "gruppo_alessandro_orlem_alberto_venuto_mattia_rumolo",
+      "fromGroup": "gruppo_alberto_venuto",
       "toGroup": "gruppo_flavia_giulia_valeria",
       "type": "link",
       "isEx": false,
@@ -1332,14 +1350,14 @@
       "notes": "Collegamento con Giulio"
     },
     {
-      "fromGroup": "gruppo_alessandro_orlem_alberto_venuto_mattia_rumolo",
+      "fromGroup": "gruppo_alberto_venuto",
       "toGroup": "gruppo_bellatrix_mani_di_colla_vignarca",
       "type": "link",
       "isEx": false,
       "notes": "Collegamento di Alberto Venuto con Bellatrix-Mani di colla-Vignarca"
     },
     {
-      "fromGroup": "gruppo_alessandro_orlem_alberto_venuto_mattia_rumolo",
+      "fromGroup": "gruppo_alberto_venuto",
       "toGroup": "gruppo_anna_bettaglio_anna_orlandi_gregorio_samuele_zanocco_sofia_ravetta",
       "type": "link",
       "isEx": false,
