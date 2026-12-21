@@ -153,6 +153,105 @@
       "color": "#a78bfa",
       "fullClique": true,
       "cliqueOnly": true
+    },
+    {
+      "id": "grillo_parlante",
+      "name": "Grillo parlante",
+      "parentId": null,
+      "isRed": false,
+      "color": "#2dd4bf",
+      "fullClique": true,
+      "cliqueOnly": true
+    },
+    {
+      "id": "gym_bros",
+      "name": "gym bros",
+      "parentId": null,
+      "isRed": false,
+      "color": "#60a5fa",
+      "fullClique": true,
+      "cliqueOnly": true
+    },
+    {
+      "id": "gruppo_fede_irati",
+      "name": "Gruppo Fede-Irati",
+      "parentId": null,
+      "isRed": false,
+      "color": "#c084fc",
+      "fullClique": true,
+      "cliqueOnly": true
+    },
+    {
+      "id": "amici_di_bergamo",
+      "name": "amici di Bergamo",
+      "parentId": null,
+      "isRed": false,
+      "color": "#4ade80",
+      "fullClique": true,
+      "cliqueOnly": true
+    },
+    {
+      "id": "gruppo_marco_nanni_matteo",
+      "name": "Gruppo Marco Nanni-Matteo",
+      "parentId": null,
+      "isRed": false,
+      "color": "#818cf8",
+      "fullClique": true,
+      "cliqueOnly": true
+    },
+    {
+      "id": "grillario_snatificato",
+      "name": "Grillario snatificato",
+      "parentId": null,
+      "isRed": false,
+      "color": "#fb7185",
+      "fullClique": true,
+      "cliqueOnly": true
+    },
+    {
+      "id": "photonic_crystals",
+      "name": "photonic crystals",
+      "parentId": null,
+      "isRed": false,
+      "color": "#38bdf8",
+      "fullClique": true,
+      "cliqueOnly": true
+    },
+    {
+      "id": "gruppo_cecilia",
+      "name": "Cecilia",
+      "parentId": null,
+      "isRed": false,
+      "color": "#e879f9",
+      "fullClique": false,
+      "cliqueOnly": false
+    },
+    {
+      "id": "ingegneria_matematica",
+      "name": "Ingegneria matematica",
+      "parentId": null,
+      "isRed": false,
+      "color": "#a3e635",
+      "fullClique": true,
+      "cliqueOnly": true
+    },
+    {
+      "id": "prima_fila",
+      "name": "Prima fila",
+      "parentId": null,
+      "isRed": false,
+      "color": "#facc15",
+      "fullClique": true,
+      "cliqueOnly": true
+    },
+    {
+      "id": "gruppo_gaia_sivi",
+      "name": "Gruppo Gaia-Sivi",
+      "parentId": null,
+      "isRed": false,
+      "color": "#22d3ee",
+      "fullClique": true,
+      "cliqueOnly": true
     }
   ],
 
@@ -162,7 +261,7 @@
     {
       "id": "p_sivi",
       "name": "Sivi",
-      "groupIds": ["re_del_caprino"],
+      "groupIds": ["re_del_caprino", "prima_fila", "gruppo_gaia_sivi"],
       "isYellow": true,
       "notes": ""
     },
@@ -183,35 +282,35 @@
     {
       "id": "p_lippi",
       "name": "Lippi",
-      "groupIds": ["condominchia", "fabio_lippi", "sexy_fuggetta", "esercizi_nonna_elettronica"],
+      "groupIds": ["condominchia", "fabio_lippi", "sexy_fuggetta", "esercizi_nonna_elettronica", "grillario_snatificato", "photonic_crystals"],
       "isYellow": true,
       "notes": ""
     },
     {
       "id": "p_giuse",
       "name": "Giuse",
-      "groupIds": ["condominchia", "ele_giuse"],
+      "groupIds": ["condominchia", "ele_giuse", "grillario_snatificato"],
       "isYellow": true,
       "notes": ""
     },
     {
       "id": "p_cristian",
       "name": "Cristian",
-      "groupIds": ["condominchia"],
+      "groupIds": ["condominchia", "grillario_snatificato"],
       "isYellow": true,
       "notes": ""
     },
     {
       "id": "p_lo_squalo",
       "name": "\"lo squalo\"",
-      "groupIds": ["condominchia"],
+      "groupIds": ["condominchia", "grillario_snatificato"],
       "isYellow": true,
       "notes": ""
     },
     {
       "id": "p_vitto_tawfik",
       "name": "Vitto (Tawfik)",
-      "groupIds": ["condominchia"],
+      "groupIds": ["condominchia", "grillario_snatificato"],
       "isYellow": true,
       "notes": ""
     },
@@ -407,153 +506,152 @@
     {
       "id": "p_di_marzio",
       "name": "Di Marzio",
-      "groupIds": ["esercizi_nonna_elettronica"],
+      "groupIds": ["esercizi_nonna_elettronica", "grillo_parlante"],
       "isYellow": false,
       "notes": ""
     },
     {
       "id": "p_melzi",
       "name": "Melzi",
-      "groupIds": ["esercizi_nonna_elettronica"],
+      "groupIds": ["esercizi_nonna_elettronica", "grillo_parlante", "photonic_crystals"],
       "isYellow": true,
       "notes": ""
     },
     {
-      "id": "p_tonnetto_sottotaglia",
-      "name": "\"Tonnetto sottotaglia\"",
-      "groupIds": ["gruppo_j_cuore_spezzato", "sub_fra_bionda_tonnetto_sottotaglia"],
+      "id": "p_lorenzo_moraia",
+      "name": "Lorenzo Moraia",
+      "groupIds": ["grillo_parlante"],
       "isYellow": false,
       "notes": ""
     },
     {
-      "id": "p_j_cuore_spezzato",
-      "name": "\"J cuore spezzato\"",
-      "groupIds": ["gruppo_j_cuore_spezzato"],
+      "id": "p_lapo",
+      "name": "Lapo",
+      "groupIds": ["grillo_parlante"],
       "isYellow": false,
       "notes": ""
     },
     {
-      "id": "p_cannetta",
-      "name": "Cannetta",
-      "groupIds": ["gruppo_j_cuore_spezzato"],
+      "id": "p_pane",
+      "name": "Pane",
+      "groupIds": ["grillo_parlante"],
       "isYellow": false,
       "notes": ""
     },
     {
-      "id": "p_marangon",
-      "name": "Marangon",
-      "groupIds": ["gruppo_j_cuore_spezzato"],
+      "id": "p_luca_scarazza",
+      "name": "Luca Scarazza",
+      "groupIds": ["grillo_parlante", "gym_bros"],
       "isYellow": false,
       "notes": ""
     },
     {
-      "id": "p_lorenzo_andrisano",
-      "name": "Lorenzo Andrisano",
-      "groupIds": ["gruppo_j_cuore_spezzato", "sub_gaia_bernasconi_lorenzo_andrisano"],
+      "id": "p_cux",
+      "name": "Cux",
+      "groupIds": ["grillo_parlante"],
       "isYellow": false,
       "notes": ""
     },
     {
-      "id": "p_gaia_bernasconi",
-      "name": "Gaia Bernasconi",
-      "groupIds": ["gruppo_j_cuore_spezzato", "sub_gaia_bernasconi_lorenzo_andrisano"],
+      "id": "p_pietro_falconelli",
+      "name": "Pietro Falconelli",
+      "groupIds": ["grillo_parlante"],
       "isYellow": false,
       "notes": ""
     },
     {
-      "id": "p_lore",
-      "name": "Lore",
-      "groupIds": ["re_del_caprino"],
+      "id": "p_francesco_zamataro",
+      "name": "Francesco Zamataro",
+      "groupIds": ["grillo_parlante"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_giovanni_scandella",
+      "name": "Giovanni Scandella",
+      "groupIds": ["grillo_parlante"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_fede",
+      "name": "Fede",
+      "groupIds": ["grillo_parlante", "gruppo_fede_irati", "amici_di_bergamo", "photonic_crystals"],
       "isYellow": true,
       "notes": ""
     },
     {
-      "id": "p_ale",
-      "name": "Ale",
-      "groupIds": ["re_del_caprino"],
+      "id": "p_christian",
+      "name": "Christian",
+      "groupIds": ["gym_bros"],
       "isYellow": false,
       "notes": ""
     },
     {
-      "id": "p_leo",
-      "name": "Leo",
-      "groupIds": ["re_del_caprino", "sub_leo_giulioprofeta"],
-      "isYellow": true,
-      "notes": ""
-    },
-    {
-      "id": "p_luca",
-      "name": "Luca",
-      "groupIds": ["re_del_caprino"],
-      "isYellow": true,
-      "notes": ""
-    },
-    {
-      "id": "p_fabio_ghana",
-      "name": "Fabio (\"Ghana\")",
-      "groupIds": ["re_del_caprino", "fabio_lippi"],
-      "isYellow": true,
-      "notes": ""
-    },
-    {
-      "id": "p_giulio",
-      "name": "Giulio",
-      "groupIds": ["re_del_caprino"],
+      "id": "p_johnatan",
+      "name": "Johnatan",
+      "groupIds": ["gym_bros"],
       "isYellow": false,
       "notes": ""
     },
     {
-      "id": "p_giulio_profeta",
-      "name": "Giulio (\"profeta\")",
-      "groupIds": ["re_del_caprino", "sub_leo_giulioprofeta"],
+      "id": "p_irati",
+      "name": "Irati",
+      "groupIds": ["gruppo_fede_irati"],
       "isYellow": false,
       "notes": ""
     },
     {
-      "id": "p_bea",
-      "name": "Bea",
-      "groupIds": ["re_del_caprino", "sub_bea_ele_marti"],
+      "id": "p_alex",
+      "name": "Alex",
+      "groupIds": ["amici_di_bergamo"],
       "isYellow": true,
       "notes": ""
-    }
-  ],
-
-
-
-  "edges": [
-
-  ],
-
-
-
-  "groupEdges": [
-    {
-      "fromGroup": "re_del_caprino",
-      "toGroup": "condominchia",
-      "type": "link",
-      "isEx": false,
-      "notes": "Relazione diretta tra macro-gruppi"
     },
     {
-      "fromGroup": "condominchia",
-      "toGroup": "sexy_fuggetta",
-      "type": "link",
-      "isEx": false,
-      "notes": "Relazione diretta tra macro-gruppi"
+      "id": "p_mattia",
+      "name": "Mattia",
+      "groupIds": ["amici_di_bergamo"],
+      "isYellow": true,
+      "notes": ""
     },
     {
-      "fromGroup": "sub_carlo_cata_rochinotti",
-      "toGroup": "sexy_fuggetta",
-      "type": "link",
-      "isEx": false,
-      "notes": "Interazione diretta con Sexy Fuggetta"
+      "id": "p_leonardo",
+      "name": "Leonardo",
+      "groupIds": ["amici_di_bergamo"],
+      "isYellow": false,
+      "notes": ""
     },
     {
-      "fromGroup": "sub_alice_chiara_irene",
-      "toGroup": "sexy_fuggetta",
-      "type": "link",
-      "isEx": false,
-      "notes": "Relazione diretta con Sexy Fuggetta"
-    }
-  ]
-}
+      "id": "p_daniele",
+      "name": "Daniele",
+      "groupIds": ["amici_di_bergamo"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_matteo",
+      "name": "Matteo",
+      "groupIds": ["amici_di_bergamo", "gruppo_marco_nanni_matteo"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_marco_nanni",
+      "name": "Marco Nanni",
+      "groupIds": ["gruppo_marco_nanni_matteo", "grillario_snatificato"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_ciappe",
+      "name": "Ciappe",
+      "groupIds": ["photonic_crystals", "prima_fila"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_laura",
+      "name": "Laura",
+      "groupIds": ["photonic_crystals", "ingegneria_matematica"],
+      "isYellow": true
