@@ -3,7 +3,7 @@
     "title": "Reticolo Corso",
     "defaults": {
       "showEx": false,
-      "highlightYellow": true
+      "highlightYellow": false
     }
   },
 
