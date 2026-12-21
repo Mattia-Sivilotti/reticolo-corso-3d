@@ -38,6 +38,15 @@
       "cliqueOnly": true
     },
     {
+      "id": "sexy_fuggetta",
+      "name": "Sexy Fuggetta",
+      "parentId": null,
+      "isRed": false,
+      "color": "#ec4899",
+      "fullClique": true,
+      "cliqueOnly": true
+    },
+    {
       "id": "ele_giuse",
       "name": "Gruppo Ele-Giuse",
       "parentId": null,
@@ -102,7 +111,7 @@
     {
       "id": "p_lippi",
       "name": "Lippi",
-      "groupIds": ["condominchia", "fabio_lippi"],
+      "groupIds": ["condominchia", "fabio_lippi", "sexy_fuggetta"],
       "isYellow": true,
       "notes": ""
     },
@@ -117,83 +126,139 @@
       "id": "p_cristian",
       "name": "Cristian",
       "groupIds": ["condominchia"],
-      "isYellow": false,
+      "isYellow": true,
       "notes": ""
     },
     {
       "id": "p_lo_squalo",
       "name": "\"lo squalo\"",
       "groupIds": ["condominchia"],
-      "isYellow": false,
+      "isYellow": true,
       "notes": ""
     },
     {
       "id": "p_vitto_tawfik",
       "name": "Vitto (Tawfik)",
       "groupIds": ["condominchia"],
-      "isYellow": false,
+      "isYellow": true,
       "notes": ""
     },
     {
       "id": "p_giova",
       "name": "Giova",
       "groupIds": ["condominchia"],
-      "isYellow": false,
+      "isYellow": true,
       "notes": ""
     },
     {
       "id": "p_simo",
       "name": "Simo",
       "groupIds": ["condominchia", "sub_caffettino_al_bar"],
-      "isYellow": false,
+      "isYellow": true,
       "notes": ""
     },
     {
       "id": "p_elisa",
       "name": "Elisa",
       "groupIds": ["condominchia", "sub_caffettino_al_bar"],
-      "isYellow": false,
+      "isYellow": true,
       "notes": ""
     },
     {
       "id": "p_bianca",
       "name": "Bianca",
       "groupIds": ["condominchia", "sub_caffettino_al_bar"],
-      "isYellow": false,
+      "isYellow": true,
       "notes": ""
     },
     {
       "id": "p_cami",
       "name": "Cami",
       "groupIds": ["condominchia", "sub_caffettino_al_bar"],
-      "isYellow": false,
+      "isYellow": true,
       "notes": ""
     },
     {
       "id": "p_fra_riccia",
       "name": "Fra (riccia)",
       "groupIds": ["condominchia", "sub_caffettino_al_bar"],
-      "isYellow": false,
+      "isYellow": true,
       "notes": ""
     },
     {
       "id": "p_fra_bionda",
       "name": "Fra (bionda)",
       "groupIds": ["condominchia", "sub_caffettino_al_bar"],
-      "isYellow": false,
+      "isYellow": true,
       "notes": ""
     },
     {
       "id": "p_isa",
       "name": "Isa",
       "groupIds": ["condominchia", "sub_caffettino_al_bar"],
-      "isYellow": false,
+      "isYellow": true,
       "notes": ""
     },
     {
       "id": "p_seba",
       "name": "Seba",
-      "groupIds": ["condominchia"],
+      "groupIds": ["condominchia", "sexy_fuggetta"],
+      "isYellow": true,
+      "notes": ""
+    },
+    {
+      "id": "p_vitto",
+      "name": "Vitto",
+      "groupIds": ["sexy_fuggetta"],
+      "isYellow": true,
+      "notes": ""
+    },
+    {
+      "id": "p_casto",
+      "name": "Casto",
+      "groupIds": ["sexy_fuggetta"],
+      "isYellow": true,
+      "notes": ""
+    },
+    {
+      "id": "p_berni",
+      "name": "Berni",
+      "groupIds": ["sexy_fuggetta"],
+      "isYellow": true,
+      "notes": ""
+    },
+    {
+      "id": "p_tommaso",
+      "name": "Tommaso",
+      "groupIds": ["sexy_fuggetta"],
+      "isYellow": true,
+      "notes": ""
+    },
+    {
+      "id": "p_ste",
+      "name": "Ste",
+      "groupIds": ["sexy_fuggetta"],
+      "isYellow": true,
+      "notes": ""
+    },
+    {
+      "id": "p_ludo",
+      "name": "Ludo",
+      "groupIds": ["sexy_fuggetta"],
+      "isYellow": true,
+      "notes": ""
+    },
+    {
+      "id": "p_catta",
+      "name": "Catta",
+      "groupIds": ["sexy_fuggetta"],
+      "isYellow": true,
+      "notes": ""
+    },
+    {
+      "id": "p_cata",
+      "name": "Cata",
+      "groupIds": ["sexy_fuggetta"],
       "isYellow": false,
       "notes": ""
     },
@@ -267,6 +332,13 @@
     {
       "fromGroup": "re_del_caprino",
       "toGroup": "condominchia",
+      "type": "link",
+      "isEx": false,
+      "notes": "Relazione diretta tra macro-gruppi"
+    },
+    {
+      "fromGroup": "condominchia",
+      "toGroup": "sexy_fuggetta",
       "type": "link",
       "isEx": false,
       "notes": "Relazione diretta tra macro-gruppi"
