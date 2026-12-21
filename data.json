@@ -912,16 +912,9 @@
       "notes": ""
     },
     {
-      "id": "p_giulia",
-      "name": "Giulia",
-      "groupIds": ["gruppo_fabio_giulia_luca", "i_polipaguri_ingegneria_materiali"],
-      "isYellow": false,
-      "notes": ""
-    },
-    {
       "id": "p_giulia_sala",
       "name": "Giulia (Sala)",
-      "groupIds": ["gruppo_andrea_della_chiesa_gaia_di_rosolini_giulia_sala_lucia_michele_paolo_sergio"],
+      "groupIds": ["gruppo_fabio_giulia_luca", "i_polipaguri_ingegneria_materiali", "gruppo_andrea_della_chiesa_gaia_di_rosolini_giulia_sala_lucia_michele_paolo_sergio"],
       "isYellow": false,
       "notes": ""
     },
