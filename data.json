@@ -29,6 +29,15 @@
       "cliqueOnly": true
     },
     {
+      "id": "sub_caffettino_al_bar",
+      "name": "Caffettino al bar",
+      "parentId": "condominchia",
+      "isRed": false,
+      "color": "#fdba74",
+      "fullClique": true,
+      "cliqueOnly": true
+    },
+    {
       "id": "ele_giuse",
       "name": "Gruppo Ele-Giuse",
       "parentId": null,
@@ -102,6 +111,90 @@
       "name": "Giuse",
       "groupIds": ["condominchia", "ele_giuse"],
       "isYellow": true,
+      "notes": ""
+    },
+    {
+      "id": "p_cristian",
+      "name": "Cristian",
+      "groupIds": ["condominchia"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_lo_squalo",
+      "name": "\"lo squalo\"",
+      "groupIds": ["condominchia"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_vitto_tawfik",
+      "name": "Vitto (Tawfik)",
+      "groupIds": ["condominchia"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_giova",
+      "name": "Giova",
+      "groupIds": ["condominchia"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_simo",
+      "name": "Simo",
+      "groupIds": ["condominchia", "sub_caffettino_al_bar"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_elisa",
+      "name": "Elisa",
+      "groupIds": ["condominchia", "sub_caffettino_al_bar"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_bianca",
+      "name": "Bianca",
+      "groupIds": ["condominchia", "sub_caffettino_al_bar"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_cami",
+      "name": "Cami",
+      "groupIds": ["condominchia", "sub_caffettino_al_bar"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_fra_riccia",
+      "name": "Fra (riccia)",
+      "groupIds": ["condominchia", "sub_caffettino_al_bar"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_fra_bionda",
+      "name": "Fra (bionda)",
+      "groupIds": ["condominchia", "sub_caffettino_al_bar"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_isa",
+      "name": "Isa",
+      "groupIds": ["condominchia", "sub_caffettino_al_bar"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_seba",
+      "name": "Seba",
+      "groupIds": ["condominchia"],
+      "isYellow": false,
       "notes": ""
     },
     {
