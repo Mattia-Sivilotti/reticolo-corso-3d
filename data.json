@@ -32,7 +32,7 @@
       "id": "sub_caffettino_al_bar",
       "name": "Caffettino al bar",
       "parentId": "condominchia",
-      "isRed": false,
+      "isRed": true,
       "color": "#fdba74",
       "fullClique": true,
       "cliqueOnly": true
@@ -41,7 +41,7 @@
       "id": "sexy_fuggetta",
       "name": "Sexy Fuggetta",
       "parentId": null,
-      "isRed": false,
+      "isRed": true,
       "color": "#ec4899",
       "fullClique": true,
       "cliqueOnly": true
@@ -84,18 +84,18 @@
     },
     {
       "id": "esercizi_nonna_elettronica",
-      "name": "esercizi nonna-elettronica",
+      "name": "Esercizi nonna-elettronica",
       "parentId": null,
-      "isRed": false,
+      "isRed": true,
       "color": "#fbbf24",
       "fullClique": true,
       "cliqueOnly": true
     },
     {
       "id": "gruppo_j_cuore_spezzato",
-      "name": "gruppo J cuore spezzato",
+      "name": "Gruppo J cuore spezzato",
       "parentId": null,
-      "isRed": false,
+      "isRed": true,
       "color": "#f43f5e",
       "fullClique": true,
       "cliqueOnly": true
@@ -140,7 +140,7 @@
       "id": "sub_leo_giulioprofeta",
       "name": "Residenza Leo",
       "parentId": "re_del_caprino",
-      "isRed": false,
+      "isRed": true,
       "color": "#7dd3fc",
       "fullClique": true,
       "cliqueOnly": true
@@ -158,16 +158,16 @@
       "id": "grillo_parlante",
       "name": "Grillo parlante",
       "parentId": null,
-      "isRed": false,
+      "isRed": true,
       "color": "#2dd4bf",
       "fullClique": true,
       "cliqueOnly": true
     },
     {
       "id": "gym_bros",
-      "name": "gym bros",
+      "name": "Gym bros",
       "parentId": null,
-      "isRed": false,
+      "isRed": true,
       "color": "#60a5fa",
       "fullClique": true,
       "cliqueOnly": true
@@ -183,9 +183,9 @@
     },
     {
       "id": "amici_di_bergamo",
-      "name": "amici di Bergamo",
+      "name": "Amici di Bergamo",
       "parentId": null,
-      "isRed": false,
+      "isRed": true,
       "color": "#4ade80",
       "fullClique": true,
       "cliqueOnly": true
@@ -200,8 +200,8 @@
       "cliqueOnly": true
     },
     {
-      "id": "grillario_snatificato",
-      "name": "Grillario snatificato",
+      "id": "grillario_santificato",
+      "name": "Grillario santificato",
       "parentId": null,
       "isRed": false,
       "color": "#fb7185",
@@ -210,9 +210,9 @@
     },
     {
       "id": "photonic_crystals",
-      "name": "photonic crystals",
+      "name": "Photonic crystals",
       "parentId": null,
-      "isRed": false,
+      "isRed": true,
       "color": "#38bdf8",
       "fullClique": true,
       "cliqueOnly": true
@@ -230,7 +230,7 @@
       "id": "ingegneria_matematica",
       "name": "Ingegneria matematica",
       "parentId": null,
-      "isRed": false,
+      "isRed": true,
       "color": "#a3e635",
       "fullClique": true,
       "cliqueOnly": true
@@ -239,7 +239,7 @@
       "id": "prima_fila",
       "name": "Prima fila",
       "parentId": null,
-      "isRed": false,
+      "isRed": true,
       "color": "#facc15",
       "fullClique": true,
       "cliqueOnly": true
@@ -282,35 +282,35 @@
     {
       "id": "p_lippi",
       "name": "Lippi",
-      "groupIds": ["condominchia", "fabio_lippi", "sexy_fuggetta", "esercizi_nonna_elettronica", "grillario_snatificato", "photonic_crystals"],
+      "groupIds": ["condominchia", "fabio_lippi", "sexy_fuggetta", "esercizi_nonna_elettronica", "grillario_santificato", "photonic_crystals"],
       "isYellow": true,
       "notes": ""
     },
     {
       "id": "p_giuse",
       "name": "Giuse",
-      "groupIds": ["condominchia", "ele_giuse", "grillario_snatificato"],
+      "groupIds": ["condominchia", "ele_giuse", "grillario_santificato"],
       "isYellow": true,
       "notes": ""
     },
     {
       "id": "p_cristian",
       "name": "Cristian",
-      "groupIds": ["condominchia", "grillario_snatificato"],
+      "groupIds": ["condominchia", "grillario_santificato"],
       "isYellow": true,
       "notes": ""
     },
     {
       "id": "p_lo_squalo",
       "name": "\"lo squalo\"",
-      "groupIds": ["condominchia", "grillario_snatificato"],
+      "groupIds": ["condominchia", "grillario_santificato"],
       "isYellow": true,
       "notes": ""
     },
     {
       "id": "p_vitto_tawfik",
       "name": "Vitto (Tawfik)",
-      "groupIds": ["condominchia", "grillario_snatificato"],
+      "groupIds": ["condominchia", "grillario_santificato"],
       "isYellow": true,
       "notes": ""
     },
@@ -639,7 +639,7 @@
     {
       "id": "p_marco_nanni",
       "name": "Marco Nanni",
-      "groupIds": ["gruppo_marco_nanni_matteo", "grillario_snatificato"],
+      "groupIds": ["gruppo_marco_nanni_matteo", "grillario_santificato"],
       "isYellow": false,
       "notes": ""
     },
