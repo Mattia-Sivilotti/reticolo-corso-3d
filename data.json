@@ -83,6 +83,24 @@
       "cliqueOnly": true
     },
     {
+      "id": "gruppo_chiara_marti",
+      "name": "Gruppo Chiara-Marti",
+      "parentId": null,
+      "isRed": false,
+      "color": "#f9a8d4",
+      "fullClique": true,
+      "cliqueOnly": true
+    },
+    {
+      "id": "festa_di_natale",
+      "name": "Festa di Natale",
+      "parentId": null,
+      "isRed": true,
+      "color": "#dc2626",
+      "fullClique": true,
+      "cliqueOnly": true
+    },
+    {
       "id": "esercizi_nonna_elettronica",
       "name": "Esercizi nonna-elettronica",
       "parentId": null,
@@ -282,7 +300,7 @@
     },
     {
       "id": "gruppo_andrea_della_chiesa_gaia_di_rosolini_giulia_sala_lucia_michele_paolo_sergio",
-      "name": "Gruppo Andrea Della Chiesa-Gaia (Di Rosolini)-Giulia (Sala)-Lucia-Michele-Paolo-Sergio",
+      "name": "Gruppo Andrea Della Chiesa-Gaia (Di Rosolini)-Giulia Sala-Lucia-Michele-Paolo-Sergio",
       "parentId": null,
       "isRed": false,
       "color": "#c4b5fd",
@@ -324,6 +342,69 @@
       "color": "#94a3b8",
       "fullClique": false,
       "cliqueOnly": false
+    },
+    {
+      "id": "gruppo_alessandro_orlem_elena_natale_mattia_rumolo",
+      "name": "Gruppo Alessandro Orlem-Elena Natale-Mattia Rumolo",
+      "parentId": null,
+      "isRed": false,
+      "color": "#38bdf8",
+      "fullClique": true,
+      "cliqueOnly": true
+    },
+    {
+      "id": "gruppo_alessandro_orlem_alberto_venuto_mattia_rumolo",
+      "name": "Gruppo Alberto Venuto-Alessandro Orlem-Mattia Rumolo",
+      "parentId": null,
+      "isRed": false,
+      "color": "#818cf8",
+      "fullClique": true,
+      "cliqueOnly": true
+    },
+    {
+      "id": "gruppo_flavia_giulia_valeria",
+      "name": "Gruppo Flavia-Giulia-Valeria",
+      "parentId": null,
+      "isRed": false,
+      "color": "#f472b6",
+      "fullClique": true,
+      "cliqueOnly": true
+    },
+    {
+      "id": "gruppo_bellatrix_mani_di_colla_vignarca",
+      "name": "Gruppo Bellatrix-Mani di colla-Vignarca",
+      "parentId": null,
+      "isRed": false,
+      "color": "#fb923c",
+      "fullClique": true,
+      "cliqueOnly": true
+    },
+    {
+      "id": "sub_bellatrix_mani_di_colla",
+      "name": "Gruppo Bellatrix-Mani di colla",
+      "parentId": "gruppo_bellatrix_mani_di_colla_vignarca",
+      "isRed": false,
+      "color": "#fdba74",
+      "fullClique": true,
+      "cliqueOnly": true
+    },
+    {
+      "id": "gruppo_anna_bettaglio_anna_orlandi_gregorio_samuele_zanocco_sofia_ravetta",
+      "name": "Gruppo Anna (Bettaglio)-Anna (Orlandi)-Gregorio-Samuele Zanocco-Sofia Ravetta",
+      "parentId": null,
+      "isRed": false,
+      "color": "#2dd4bf",
+      "fullClique": true,
+      "cliqueOnly": true
+    },
+    {
+      "id": "rappresentanti_studenti",
+      "name": "rappresentanti studenti",
+      "parentId": null,
+      "isRed": true,
+      "color": "#a3e635",
+      "fullClique": true,
+      "cliqueOnly": true
     }
   ],
 
@@ -340,7 +421,7 @@
     {
       "id": "p_marti",
       "name": "Marti",
-      "groupIds": ["re_del_caprino", "sub_bea_ele_marti"],
+      "groupIds": ["re_del_caprino", "sub_bea_ele_marti", "gruppo_chiara_marti", "festa_di_natale"],
       "isYellow": true,
       "notes": ""
     },
@@ -354,7 +435,7 @@
     {
       "id": "p_lippi",
       "name": "Lippi",
-      "groupIds": ["condominchia", "fabio_lippi", "sexy_fuggetta", "esercizi_nonna_elettronica", "grillario_santificato", "photonic_crystals"],
+      "groupIds": ["condominchia", "fabio_lippi", "sexy_fuggetta", "esercizi_nonna_elettronica", "grillario_santificato", "photonic_crystals", "festa_di_natale"],
       "isYellow": true,
       "notes": ""
     },
@@ -543,7 +624,7 @@
     {
       "id": "p_chiara",
       "name": "Chiara",
-      "groupIds": ["gruppo_alice_carlo_cata_catta_chiara_giacomo_irene_marta_rochinotti", "sub_alice_chiara_irene", "gruppo_chiara_federica_stella"],
+      "groupIds": ["gruppo_alice_carlo_cata_catta_chiara_giacomo_irene_marta_rochinotti", "sub_alice_chiara_irene", "gruppo_chiara_federica_stella", "gruppo_chiara_marti"],
       "isYellow": true,
       "notes": ""
     },
@@ -648,7 +729,7 @@
     {
       "id": "p_fede",
       "name": "Fede",
-      "groupIds": ["grillo_parlante", "gruppo_fede_irati", "amici_di_bergamo", "photonic_crystals"],
+      "groupIds": ["grillo_parlante", "gruppo_fede_irati", "amici_di_bergamo", "photonic_crystals", "festa_di_natale"],
       "isYellow": true,
       "notes": ""
     },
@@ -912,9 +993,13 @@
       "notes": ""
     },
     {
-      "id": "p_giulia_sala",
-      "name": "Giulia (Sala)",
-      "groupIds": ["gruppo_fabio_giulia_luca", "i_polipaguri_ingegneria_materiali", "gruppo_andrea_della_chiesa_gaia_di_rosolini_giulia_sala_lucia_michele_paolo_sergio"],
+      "id": "p_giulia",
+      "name": "Giulia Sala",
+      "groupIds": [
+        "gruppo_fabio_giulia_luca",
+        "i_polipaguri_ingegneria_materiali",
+        "gruppo_andrea_della_chiesa_gaia_di_rosolini_giulia_sala_lucia_michele_paolo_sergio"
+      ],
       "isYellow": false,
       "notes": ""
     },
@@ -998,7 +1083,7 @@
     {
       "id": "p_canno",
       "name": "Canno",
-      "groupIds": ["poli_gruppo", "sub_poli_gruppo"],
+      "groupIds": ["poli_gruppo", "sub_poli_gruppo", "rappresentanti_studenti"],
       "isYellow": false,
       "notes": ""
     },
@@ -1027,6 +1112,118 @@
       "id": "p_nino_de_massis",
       "name": "Nino De Massis",
       "groupIds": ["poli_gruppo"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_elena_natale",
+      "name": "Elena Natale",
+      "groupIds": ["gruppo_alessandro_orlem_elena_natale_mattia_rumolo"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_mattia_rumolo",
+      "name": "Mattia Rumolo",
+      "groupIds": ["gruppo_alessandro_orlem_elena_natale_mattia_rumolo", "gruppo_alessandro_orlem_alberto_venuto_mattia_rumolo"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_alessandro_orlem",
+      "name": "Alessandro Orlem",
+      "groupIds": ["gruppo_alessandro_orlem_elena_natale_mattia_rumolo", "gruppo_alessandro_orlem_alberto_venuto_mattia_rumolo"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_alberto_venuto",
+      "name": "Alberto Venuto",
+      "groupIds": ["gruppo_alessandro_orlem_alberto_venuto_mattia_rumolo"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_giulia_valeria_flavia",
+      "name": "Giulia",
+      "groupIds": ["gruppo_flavia_giulia_valeria"],
+      "isYellow": false,
+      "notes": "Distinta da Giulia Sala"
+    },
+    {
+      "id": "p_valeria",
+      "name": "Valeria",
+      "groupIds": ["gruppo_flavia_giulia_valeria"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_flavia",
+      "name": "Flavia",
+      "groupIds": ["gruppo_flavia_giulia_valeria"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_mani_di_colla",
+      "name": "\"Mani di colla\"",
+      "groupIds": ["gruppo_bellatrix_mani_di_colla_vignarca", "sub_bellatrix_mani_di_colla"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_bellatrix",
+      "name": "\"Bellatrix\"",
+      "groupIds": ["gruppo_bellatrix_mani_di_colla_vignarca", "sub_bellatrix_mani_di_colla"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_vignarca",
+      "name": "Vignarca",
+      "groupIds": ["gruppo_bellatrix_mani_di_colla_vignarca"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_gregorio",
+      "name": "Gregorio",
+      "groupIds": ["gruppo_anna_bettaglio_anna_orlandi_gregorio_samuele_zanocco_sofia_ravetta"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_anna_bettaglio",
+      "name": "Anna (Bettaglio)",
+      "groupIds": ["gruppo_anna_bettaglio_anna_orlandi_gregorio_samuele_zanocco_sofia_ravetta"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_anna_orlandi",
+      "name": "Anna (Orlandi)",
+      "groupIds": ["gruppo_anna_bettaglio_anna_orlandi_gregorio_samuele_zanocco_sofia_ravetta"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_samuele_zanocco",
+      "name": "Samuele Zanocco",
+      "groupIds": ["gruppo_anna_bettaglio_anna_orlandi_gregorio_samuele_zanocco_sofia_ravetta"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_sofia_ravetta",
+      "name": "Sofia Ravetta",
+      "groupIds": ["gruppo_anna_bettaglio_anna_orlandi_gregorio_samuele_zanocco_sofia_ravetta", "rappresentanti_studenti"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_erica_ausilio",
+      "name": "Erica Ausilio",
+      "groupIds": ["rappresentanti_studenti"],
       "isYellow": false,
       "notes": ""
     }
@@ -1103,6 +1300,48 @@
       "type": "link",
       "isEx": false,
       "notes": "Relazione con Giulio"
+    },
+    {
+      "fromGroup": "gruppo_chiara_marti",
+      "toGroup": "amici_veneti",
+      "type": "link",
+      "isEx": false,
+      "notes": "Collegamento di Marti con Amici veneti"
+    },
+    {
+      "fromGroup": "gruppo_alessandro_orlem_alberto_venuto_mattia_rumolo",
+      "toGroup": "gruppo_flavia_giulia_valeria",
+      "type": "link",
+      "isEx": false,
+      "notes": "Collegamento di Alberto Venuto con Giulia-Valeria-Flavia"
+    },
+    {
+      "fromGroup": "gruppo_flavia_giulia_valeria",
+      "toGroup": "gruppo_giulio",
+      "type": "link",
+      "isEx": false,
+      "notes": "Collegamento con Giulio"
+    },
+    {
+      "fromGroup": "gruppo_alessandro_orlem_alberto_venuto_mattia_rumolo",
+      "toGroup": "gruppo_bellatrix_mani_di_colla_vignarca",
+      "type": "link",
+      "isEx": false,
+      "notes": "Collegamento di Alberto Venuto con Bellatrix-Mani di colla-Vignarca"
+    },
+    {
+      "fromGroup": "gruppo_alessandro_orlem_alberto_venuto_mattia_rumolo",
+      "toGroup": "gruppo_anna_bettaglio_anna_orlandi_gregorio_samuele_zanocco_sofia_ravetta",
+      "type": "link",
+      "isEx": false,
+      "notes": "Collegamento di Alberto Venuto con il gruppo di Gregorio e Anna"
+    },
+    {
+      "fromGroup": "gruppo_giulio",
+      "toGroup": "prima_fila",
+      "type": "link",
+      "isEx": false,
+      "notes": "Collegamento di Giulio con Prima fila"
     }
   ]
 }
