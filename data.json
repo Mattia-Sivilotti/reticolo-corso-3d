@@ -252,6 +252,78 @@
       "color": "#22d3ee",
       "fullClique": true,
       "cliqueOnly": true
+    },
+    {
+      "id": "amici_veneti",
+      "name": "Amici veneti",
+      "parentId": null,
+      "isRed": true,
+      "color": "#ef4444",
+      "fullClique": true,
+      "cliqueOnly": true
+    },
+    {
+      "id": "gruppo_fabio_giulia_luca",
+      "name": "Gruppo Fabio-Giulia-Luca",
+      "parentId": null,
+      "isRed": false,
+      "color": "#93c5fd",
+      "fullClique": true,
+      "cliqueOnly": true
+    },
+    {
+      "id": "i_polipaguri_ingegneria_materiali",
+      "name": "I polipaguri/ingegneria materiali",
+      "parentId": null,
+      "isRed": true,
+      "color": "#f87171",
+      "fullClique": true,
+      "cliqueOnly": true
+    },
+    {
+      "id": "gruppo_andrea_della_chiesa_gaia_di_rosolini_giulia_sala_lucia_michele_paolo_sergio",
+      "name": "Gruppo Andrea Della Chiesa-Gaia (Di Rosolini)-Giulia (Sala)-Lucia-Michele-Paolo-Sergio",
+      "parentId": null,
+      "isRed": false,
+      "color": "#c4b5fd",
+      "fullClique": true,
+      "cliqueOnly": true
+    },
+    {
+      "id": "gruppo_francesca_sergio",
+      "name": "Gruppo Francesca-Sergio",
+      "parentId": null,
+      "isRed": false,
+      "color": "#67e8f9",
+      "fullClique": true,
+      "cliqueOnly": true
+    },
+    {
+      "id": "poli_gruppo",
+      "name": "Poli gruppo",
+      "parentId": null,
+      "isRed": true,
+      "color": "#e11d48",
+      "fullClique": true,
+      "cliqueOnly": true
+    },
+    {
+      "id": "sub_poli_gruppo",
+      "name": "Gruppo Balo-Canno-Davide-Francesca-Irene Benedetta-Luca Rodier-Mauro-Sergio-Sofia Pavesi",
+      "parentId": "poli_gruppo",
+      "isRed": false,
+      "color": "#fda4af",
+      "fullClique": true,
+      "cliqueOnly": true
+    },
+    {
+      "id": "gruppo_giulio",
+      "name": "Giulio",
+      "parentId": null,
+      "isRed": false,
+      "color": "#94a3b8",
+      "fullClique": false,
+      "cliqueOnly": false
     }
   ],
 
@@ -779,21 +851,21 @@
     {
       "id": "p_luca",
       "name": "Luca",
-      "groupIds": ["re_del_caprino"],
+      "groupIds": ["re_del_caprino", "gruppo_fabio_giulia_luca"],
       "isYellow": true,
       "notes": ""
     },
     {
       "id": "p_fabio_ghana",
       "name": "Fabio (\"Ghana\")",
-      "groupIds": ["re_del_caprino", "fabio_lippi"],
+      "groupIds": ["re_del_caprino", "fabio_lippi", "gruppo_fabio_giulia_luca"],
       "isYellow": true,
       "notes": ""
     },
     {
       "id": "p_giulio",
       "name": "Giulio",
-      "groupIds": ["re_del_caprino"],
+      "groupIds": ["re_del_caprino", "gruppo_giulio"],
       "isYellow": false,
       "notes": ""
     },
@@ -809,6 +881,160 @@
       "name": "Bea",
       "groupIds": ["re_del_caprino", "sub_bea_ele_marti"],
       "isYellow": true,
+      "notes": ""
+    },
+    {
+      "id": "p_alberto_veneto",
+      "name": "Alberto (veneto)",
+      "groupIds": ["amici_veneti"],
+      "isYellow": true,
+      "notes": ""
+    },
+    {
+      "id": "p_mattia_veneto",
+      "name": "Mattia (veneto)",
+      "groupIds": ["amici_veneti"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_anna_veneto",
+      "name": "Anna (veneto)",
+      "groupIds": ["amici_veneti"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_roberta_veneto",
+      "name": "Roberta (veneto)",
+      "groupIds": ["amici_veneti"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_giulia",
+      "name": "Giulia",
+      "groupIds": ["gruppo_fabio_giulia_luca", "i_polipaguri_ingegneria_materiali"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_giulia_sala",
+      "name": "Giulia (Sala)",
+      "groupIds": ["gruppo_andrea_della_chiesa_gaia_di_rosolini_giulia_sala_lucia_michele_paolo_sergio"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_lucia",
+      "name": "Lucia",
+      "groupIds": ["i_polipaguri_ingegneria_materiali", "gruppo_andrea_della_chiesa_gaia_di_rosolini_giulia_sala_lucia_michele_paolo_sergio"],
+      "isYellow": true,
+      "notes": ""
+    },
+    {
+      "id": "p_michele",
+      "name": "Michele",
+      "groupIds": ["i_polipaguri_ingegneria_materiali", "gruppo_andrea_della_chiesa_gaia_di_rosolini_giulia_sala_lucia_michele_paolo_sergio"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_sergio",
+      "name": "Sergio",
+      "groupIds": ["gruppo_andrea_della_chiesa_gaia_di_rosolini_giulia_sala_lucia_michele_paolo_sergio", "gruppo_francesca_sergio", "poli_gruppo", "sub_poli_gruppo"],
+      "isYellow": true,
+      "notes": ""
+    },
+    {
+      "id": "p_andrea_della_chiesa",
+      "name": "Andrea Della Chiesa",
+      "groupIds": ["gruppo_andrea_della_chiesa_gaia_di_rosolini_giulia_sala_lucia_michele_paolo_sergio", "poli_gruppo"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_paolo",
+      "name": "Paolo",
+      "groupIds": ["gruppo_andrea_della_chiesa_gaia_di_rosolini_giulia_sala_lucia_michele_paolo_sergio"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_gaia_di_rosolini",
+      "name": "Gaia (Di Rosolini)",
+      "groupIds": ["gruppo_andrea_della_chiesa_gaia_di_rosolini_giulia_sala_lucia_michele_paolo_sergio"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_francesca",
+      "name": "Francesca",
+      "groupIds": ["gruppo_francesca_sergio", "poli_gruppo", "sub_poli_gruppo"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_luca_rodier",
+      "name": "Luca Rodier",
+      "groupIds": ["poli_gruppo", "sub_poli_gruppo"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_mauro",
+      "name": "Mauro",
+      "groupIds": ["poli_gruppo", "sub_poli_gruppo"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_sofia_pavesi",
+      "name": "Sofia Pavesi",
+      "groupIds": ["poli_gruppo", "sub_poli_gruppo"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_davide",
+      "name": "Davide",
+      "groupIds": ["poli_gruppo", "sub_poli_gruppo"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_canno",
+      "name": "Canno",
+      "groupIds": ["poli_gruppo", "sub_poli_gruppo"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_balo",
+      "name": "Balo",
+      "groupIds": ["poli_gruppo", "sub_poli_gruppo"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_irene_benedetta",
+      "name": "Irene Benedetta",
+      "groupIds": ["poli_gruppo", "sub_poli_gruppo"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_gabriele_canesi",
+      "name": "Gabriele Canesi",
+      "groupIds": ["poli_gruppo"],
+      "isYellow": false,
+      "notes": ""
+    },
+    {
+      "id": "p_nino_de_massis",
+      "name": "Nino De Massis",
+      "groupIds": ["poli_gruppo"],
+      "isYellow": false,
       "notes": ""
     }
   ],
@@ -863,6 +1089,27 @@
       "type": "link",
       "isEx": false,
       "notes": "Macrocollegamento con photonic crystals"
+    },
+    {
+      "fromGroup": "amici_veneti",
+      "toGroup": "photonic_crystals",
+      "type": "link",
+      "isEx": false,
+      "notes": "Relazione con Photonic crystals"
+    },
+    {
+      "fromGroup": "amici_veneti",
+      "toGroup": "gruppo_gaia_sivi",
+      "type": "link",
+      "isEx": false,
+      "notes": "Relazione con Gaia"
+    },
+    {
+      "fromGroup": "poli_gruppo",
+      "toGroup": "gruppo_giulio",
+      "type": "link",
+      "isEx": false,
+      "notes": "Relazione con Giulio"
     }
   ]
 }
