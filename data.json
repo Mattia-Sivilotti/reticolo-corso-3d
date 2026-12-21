@@ -24,7 +24,7 @@
       "name": "Condominchia",
       "parentId": null,
       "isRed": true,
-      "color": "#f97316"
+      "color": "#f97316",
       "fullClique": true,
       "cliqueOnly": true
     },
@@ -33,7 +33,7 @@
       "name": "Gruppo Ele-Giuse",
       "parentId": null,
       "isRed": false,
-      "color": "#7dd3fc"
+      "color": "#7dd3fc",
       "fullClique": true,
       "cliqueOnly": true
     },
@@ -42,7 +42,7 @@
       "name": "Bea-Ele-Marti",
       "parentId": "re_del_caprino",
       "isRed": false,
-      "color": "#bae6fd"
+      "color": "#bae6fd",
       "fullClique": true,
       "cliqueOnly": true
     },
@@ -51,7 +51,7 @@
       "name": "Residenza Leo",
       "parentId": "re_del_caprino",
       "isRed": false,
-      "color": "#7dd3fc"
+      "color": "#7dd3fc",
       "fullClique": true,
       "cliqueOnly": true
     },
@@ -60,7 +60,7 @@
       "name": "Fabio-Lippi",
       "parentId": null,
       "isRed": false,
-      "color": "#a78bfa"
+      "color": "#a78bfa",
       "fullClique": true,
       "cliqueOnly": true
     }
