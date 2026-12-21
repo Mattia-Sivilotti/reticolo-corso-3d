@@ -344,6 +344,15 @@
       "cliqueOnly": false
     },
     {
+      "id": "gruppo_marti",
+      "name": "Marti",
+      "parentId": null,
+      "isRed": false,
+      "color": "#f9a8d4",
+      "fullClique": false,
+      "cliqueOnly": false
+    },
+    {
       "id": "gruppo_alessandro_orlem_elena_natale_mattia_rumolo",
       "name": "Gruppo Alessandro Orlem-Elena Natale-Mattia Rumolo",
       "parentId": null,
@@ -421,7 +430,7 @@
     {
       "id": "p_marti",
       "name": "Marti",
-      "groupIds": ["re_del_caprino", "sub_bea_ele_marti", "gruppo_chiara_marti", "festa_di_natale"],
+      "groupIds": ["re_del_caprino", "sub_bea_ele_marti", "gruppo_chiara_marti", "festa_di_natale", "gruppo_marti"],
       "isYellow": true,
       "notes": ""
     },
@@ -1302,7 +1311,7 @@
       "notes": "Relazione con Giulio"
     },
     {
-      "fromGroup": "gruppo_chiara_marti",
+      "fromGroup": "gruppo_marti",
       "toGroup": "amici_veneti",
       "type": "link",
       "isEx": false,
