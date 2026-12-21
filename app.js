@@ -40,7 +40,7 @@ const personById = new Map();
 const nodeMeshes = new Map();       // id -> Mesh
 const nodeRings = new Map();        // id -> anello giallo
 const edgeLines = [];               // { line, edge }
-const groupGlobes = [];             // Mesh dei globi semitrasparenti (solo su selectGroup)
+const groupGlobes = [];             // Object3D (bolla + contorno leggero)
 
 const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
@@ -54,17 +54,8 @@ const drawer = document.getElementById('drawer');
 const drawerContent = document.getElementById('drawer-content');
 const drawerClose = document.getElementById('drawer-close');
 
-// Aggiunge il toggle "collegamenti gruppi/conoscenze" nella barra filtri
-const filtersBar = document.querySelector('.filters');
-const macroLabel = document.createElement('label');
-const toggleMacro = document.createElement('input');
-toggleMacro.type = 'checkbox';
-toggleMacro.id = 'toggle-macro';
-toggleMacro.checked = true;
-macroLabel.append(toggleMacro, ' collegamenti gruppi/conoscenze');
-if (filtersBar && btnReset) {
-  filtersBar.insertBefore(macroLabel, btnReset);
-}
+// Default all'avvio: Cenone di Natale disattivato finché non viene spuntato
+if (toggleYellow) toggleYellow.checked = false;
 
 // Caricamento dati
 fetch('./data.json')
@@ -81,10 +72,7 @@ fetch('./data.json')
     };
     if (data.meta?.defaults) {
       toggleEx.checked = Boolean(data.meta.defaults.showEx);
-      toggleYellow.checked = data.meta.defaults.highlightYellow !== false;
-      if (typeof data.meta.defaults.showMacroEdges === 'boolean') {
-        toggleMacro.checked = data.meta.defaults.showMacroEdges;
-      }
+      toggleYellow.checked = Boolean(data.meta.defaults.highlightYellow);
     }
     buildGraph();
     applyFilters();
@@ -103,49 +91,67 @@ function getSpherePosition(index, total, radius = 9) {
 
 function clearGroupGlobes() {
   while (groupGlobes.length) {
-    const globe = groupGlobes.pop();
-    scene.remove(globe);
-    globe.geometry?.dispose();
-    globe.material?.dispose();
+    const obj = groupGlobes.pop();
+    scene.remove(obj);
+    obj.traverse(child => {
+      child.geometry?.dispose();
+      if (Array.isArray(child.material)) child.material.forEach(m => m.dispose());
+      else child.material?.dispose();
+    });
   }
 }
 
-// Globi semitrasparenti che rivestono i membri del gruppo (solo su selectGroup)
+// Bolle semitrasparenti con opacità aumentata e contorno discreto (solo su selectGroup)
 function buildGroupGlobes(group, memberIds) {
   clearGroupGlobes();
 
   const colorHex = group.color || (group.isRed ? '#f97316' : '#38bdf8');
-  const globeGeo = new THREE.SphereGeometry(1.15, 24, 24);
+  const baseColor = new THREE.Color(colorHex);
+  const globeGeo = new THREE.SphereGeometry(1.22, 24, 24);
+  const wireGeo = new THREE.SphereGeometry(1.24, 14, 14);
 
   memberIds.forEach(id => {
     const mesh = nodeMeshes.get(id);
     if (!mesh) return;
 
+    const holder = new THREE.Group();
+    holder.position.copy(mesh.position);
+
     const globeMat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color(colorHex),
+      color: baseColor,
+      emissive: baseColor,
+      emissiveIntensity: 0.18,
       transparent: true,
-      opacity: 0.24,
+      opacity: 0.38,
       roughness: 0.2,
       metalness: 0.05,
-      clearcoat: 0.6,
+      clearcoat: 0.65,
       depthWrite: false,
       side: THREE.FrontSide
     });
 
-    const globe = new THREE.Mesh(globeGeo, globeMat);
-    globe.position.copy(mesh.position);
-    scene.add(globe);
-    groupGlobes.push(globe);
+    const wireMat = new THREE.MeshBasicMaterial({
+      color: baseColor,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.22,
+      depthWrite: false
+    });
+
+    holder.add(new THREE.Mesh(globeGeo, globeMat));
+    holder.add(new THREE.Mesh(wireGeo, wireMat));
+
+    scene.add(holder);
+    groupGlobes.push(holder);
   });
 }
 
-// Tutti i compagni di gruppo di una persona (senza esclusioni)
 function getAllGroupPeers(personId) {
   const person = personById.get(personId);
   if (!person) return [];
 
   const myGroups = new Set(person.groupIds || []);
-  const peers = new Map(); // otherId -> Set(groupNames)
+  const peers = new Map();
 
   data.people.forEach(other => {
     if (other.id === personId) return;
@@ -185,7 +191,7 @@ function buildGraph() {
       color,
       roughness: 0.3,
       metalness: 0.2,
-      emissive: p.isYellow ? 0x664d00 : 0x000000
+      emissive: 0x000000
     });
 
     const mesh = new THREE.Mesh(nodeGeo, mat);
@@ -203,6 +209,7 @@ function buildGraph() {
       });
       const ring = new THREE.Mesh(ringGeo, ringMat);
       ring.position.copy(pos);
+      ring.visible = false;
       scene.add(ring);
       nodeRings.set(p.id, ring);
     }
@@ -320,7 +327,6 @@ function selectPerson(personId) {
   const p = personById.get(personId);
   if (!p) return;
 
-  // I globi appaiono solo cliccando su un gruppo
   clearGroupGlobes();
 
   const directLinks = data.edges.filter(e => e.from === personId || e.to === personId);
@@ -397,7 +403,6 @@ function selectGroup(groupId) {
   const members = data.people.filter(p => (p.groupIds || []).includes(groupId));
   const memberIds = new Set(members.map(m => m.id));
 
-  // Globi semitrasparenti solo alla selezione del gruppo
   buildGroupGlobes(g, memberIds);
 
   nodeMeshes.forEach((m, id) => {
@@ -503,7 +508,6 @@ renderer.domElement.addEventListener('click', event => {
 
 toggleEx.addEventListener('change', applyFilters);
 toggleYellow.addEventListener('change', applyFilters);
-toggleMacro.addEventListener('change', applyFilters);
 btnReset.addEventListener('click', () => {
   drawer.classList.add('hidden');
   resetHighlight();
